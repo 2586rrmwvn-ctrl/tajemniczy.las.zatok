@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kroniki Weterynarii: Oliwia, Ola &amp; Kuba kontra Królowa Edyta 🎀🐾</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tone.js do syntetycznych efektów dźwiękowych i bitu w Lesie Zatok -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- Elegancka, nowoczesna typografia: Playfair Display (dramatyzm królowej) + Plus Jakarta Sans (czystość) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           ESTETYKA: RÓŻOWO-KARMAZYNOWY VELVET & COQUETTE GLASS
+           ========================================================= */
+        :root {
+            --rose-50: #fff1f5;
+            --rose-100: #ffe4ec;
+            --rose-300: #fda4af;
+            --rose-500: #f43f5e;
+            --crimson-600: #e11d48;
+            --crimson-800: #9f1239;
+            --velvet-950: #4c0519;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--velvet-950);
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background-color: #fff0f4;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(255, 182, 206, 0.72) 0px, transparent 52%),
+                radial-gradient(at 100% 10%, rgba(251, 113, 133, 0.35) 0px, transparent 48%),
+                radial-gradient(at 85% 95%, rgba(244, 63, 94, 0.30) 0px, transparent 55%),
+                radial-gradient(at 10% 85%, rgba(253, 164, 175, 0.55) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Delikatne, mgliste kule światła i płatki w tle */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            opacity: 0;
+            animation: driftUp linear infinite;
+            user-select: none;
+            filter: drop-shadow(0 2px 6px rgba(225, 29, 72, 0.18));
+        }
+
+        @keyframes driftUp {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.75); opacity: 0; }
+            15% { opacity: 0.32; }
+            50% { transform: translateY(48vh) translateX(22px) rotate(180deg) scale(1); opacity: 0.28; }
+            85% { opacity: 0.22; }
+            100% { transform: translateY(-10vh) translateX(-18px) rotate(360deg) scale(0.9); opacity: 0; }
+        }
+
+        /* Szklana, perłowo-różowa karta główna */
+        .velvet-card {
+            background: linear-gradient(155deg, rgba(255, 252, 253, 0.92) 0%, rgba(255, 241, 246, 0.88) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(251, 113, 133, 0.42);
+            box-shadow:
+                0 24px 54px -18px rgba(159, 18, 57, 0.22),
+                0 6px 18px -6px rgba(225, 29, 72, 0.10),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            border-radius: 2rem;
+        }
+
+        .inner-glass {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1.5px solid rgba(253, 164, 175, 0.45);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px -10px rgba(159, 18, 57, 0.12);
+        }
+
+        /* Satynowe, błyszczące przyciski główne */
+        .btn-crimson {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 55%, #be123c 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 228, 236, 0.55);
+            box-shadow:
+                0 10px 24px -6px rgba(225, 29, 72, 0.48),
+                0 4px 0 #881337,
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.18s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-crimson::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s ease;
+        }
+
+        .btn-crimson:hover:not(:disabled)::after {
+            left: 140%;
+        }
+
+        .btn-crimson:hover:not(:disabled) {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow:
+                0 14px 28px -6px rgba(225, 29, 72, 0.55),
+                0 6px 0 #881337,
+                inset 0 1px 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-crimson:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 4px 12px -4px rgba(225, 29, 72, 0.4), 0 1px 0 #881337;
+        }
+
+        .btn-crimson:disabled {
+            opacity: 0.48;
+            cursor: not-allowed;
+            filter: grayscale(0.25);
+        }
+
+        /* Delikatne perłowo-różowe przyciski drugorzędne */
+        .btn-blush {
+            background: linear-gradient(180deg, #ffffff 0%, #fff1f5 100%);
+            color: #9f1239;
+            border: 1.5px solid rgba(244, 63, 94, 0.32);
+            box-shadow: 0 4px 0 rgba(244, 63, 94, 0.22), 0 8px 16px -8px rgba(159, 18, 57, 0.16);
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .btn-blush:hover:not(:disabled) {
+            background: linear-gradient(180deg, #fff5f8 0%, #ffe4ec 100%);
+            border-color: rgba(225, 29, 72, 0.55);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(225, 29, 72, 0.26), 0 12px 22px -10px rgba(159, 18, 57, 0.22);
+        }
+
+        .btn-blush:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(225, 29, 72, 0.25);
+        }
+
+        .btn-blush:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Przycisk Ultimate */
+        .btn-royal-ult {
+            background: linear-gradient(135deg, #f43f5e 0%, #db2777 45%, #f59e0b 100%);
+            background-size: 200% 200%;
+            animation: shimmerGrad 3s ease infinite;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 26px -4px rgba(219, 39, 119, 0.55), 0 4px 0 #831843;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .btn-royal-ult:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .btn-royal-ult:disabled {
+            opacity: 0.42;
+            animation: none;
+            cursor: not-allowed;
+        }
+
+        @keyframes shimmerGrad {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animacje postaci i efektów */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes hitShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-9px) rotate(-2deg); }
+            40% { transform: translateX(9px) rotate(2deg); }
+            60% { transform: translateX(-6px) rotate(-1deg); }
+            80% { transform: translateX(6px) rotate(1deg); }
+        }
+
+        @keyframes beatBounce {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.06) rotate(-1.5deg); }
+        }
+
+        @keyframes eqBar {
+            0%, 100% { height: 14%; }
+            50% { height: 92%; }
+        }
+
+        @keyframes dmgRise {
+            0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+            20% { opacity: 1; transform: translate(-50%, -18px) scale(1.12); }
+            100% { opacity: 0; transform: translate(-50%, -68px) scale(0.95); }
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .anim-float { animation: floatGentle 3.4s ease-in-out infinite; }
+        .anim-shake { animation: hitShake 0.42s ease-in-out; }
+        .anim-beat { animation: beatBounce 0.56s ease-in-out infinite; }
+        .anim-enter { animation: fadeSlideIn 0.35s ease-out both; }
+
+        .dmg-float {
+            position: absolute;
+            left: 50%;
+            top: 22%;
+            pointer-events: none;
+            font-weight: 800;
+            z-index: 40;
+            white-space: nowrap;
+            text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff, 0 8px 18px rgba(159, 18, 57, 0.3);
+            animation: dmgRise 1.25s ease-out forwards;
+        }
+
+        /* Elegancki dymek dialogowy bossa */
+        .boss-quote-bubble {
+            position: relative;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1.5px solid rgba(244, 63, 94, 0.35);
+            box-shadow: 0 10px 24px -10px rgba(159, 18, 57, 0.22);
+            border-radius: 1.25rem;
+        }
+
+        .boss-quote-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 16px;
+            height: 16px;
+            background: rgba(255, 255, 255, 0.94);
+            border-right: 1.5px solid rgba(244, 63, 94, 0.35);
+            border-bottom: 1.5px solid rgba(244, 63, 94, 0.35);
+        }
+
+        /* Płynne paski postępu */
+        .bar-smooth {
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Canvas w Akcie III */
+        #rescue-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: pointer;
+        }
+
+        /* Konfetti */
+        .confetti-drop {
+            position: fixed;
+            top: -30px;
+            z-index: 65;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(112vh) rotate(540deg); opacity: 0.15; }
+        }
+
+        /* Pasek przewijania */
+        .rose-scroll::-webkit-scrollbar { width: 6px; }
+        .rose-scroll::-webkit-scrollbar-track { background: #ffe4ec; border-radius: 99px; }
+        .rose-scroll::-webkit-scrollbar-thumb { background: #fb7185; border-radius: 99px; }
+    </style>
+</head>
+<body class="selection:bg-rose-300 selection:text-rose-950">
+
+    <!-- Dekoracyjna warstwa unoszących się płatków i serduszek -->
+    <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         GŁÓWNY KONTENER APLIKACJI
+         ========================================================= -->
+    <div class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-5 flex flex-col min-h-screen">
+
+        <!-- GÓRNY PASEK HUD (poza sceną gry) -->
+        <header class="velvet-card px-4 sm:px-5 py-3 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 via-pink-500 to-red-600 flex items-center justify-center text-white text-lg shadow-md ring-2 ring-rose-200">
+                    🎀
+                </div>
+                <div>
+                    <h1 class="font-editorial text-base sm:text-lg font-bold text-rose-950 leading-tight tracking-tight">
+                        Kroniki Weterynarii
+                    </h1>
+                    <p class="text-[11px] font-semibold text-rose-500 tracking-wide">
+                        Kampus Tajemniczej Edyty
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mapa Etapów (Desktop) -->
+            <nav id="progress-map" class="hidden lg:flex items-center gap-1 bg-rose-50/80 px-2.5 py-1.5 rounded-full border border-rose-200/80" aria-label="Etapy gry">
+                <span class="map-step text-[11px] font-bold px-2.5 py-1 rounded-full transition-all" data-step="0">🧾 Mak &amp; Brama</span>
+                <span class="text-rose-300 text-xs">›</span>
+                <span class="map-step text-[11px] font-bold px-2.5 py-1 rounded-full transition-all" data-step="1">🧪 Biosyf</span>
+                <span class="text-rose-300 text-xs">›</span>
+                <span class="map-step text-[11px] font-bold px-2.5 py-1 rounded-full transition-all" data-step="2">🌲 Las Zatok</span>
+                <span class="text-rose-300 text-xs">›</span>
+                <span class="map-step text-[11px] font-bold px-2.5 py-1 rounded-full transition-all" data-step="3">❄️ Chłodnia</span>
+                <span class="text-rose-300 text-xs">›</span>
+                <span class="map-step text-[11px] font-bold px-2.5 py-1 rounded-full transition-all" data-step="4">🛏️ Grota Edyty</span>
+            </nav>
+
+            <!-- Liczniki: Pieski, Kawy za 1 zł, Dźwięk, Reset -->
+            <div class="flex items-center gap-2">
+                <div class="bg-white/85 border border-rose-200 rounded-full px-3 py-1.5 flex items-center gap-1.5 text-xs font-bold text-rose-900 shadow-sm" title="Uratowane pieski">
+                    <span>🐾</span>
+                    <span id="hud-puppies">0</span>
+                </div>
+                <div class="bg-white/85 border border-amber-200 rounded-full px-3 py-1.5 flex items-center gap-1.5 text-xs font-bold text-rose-900 shadow-sm" title="Kawy z Maka za 1 zł z ankiety">
+                    <span>☕</span>
+                    <span id="hud-mccoffee">0</span>
+                    <span class="hidden sm:inline text-[10px] text-rose-400 font-semibold">za 1 zł</span>
+                </div>
+                <button id="btn-sound" onclick="toggleSound()" class="btn-blush rounded-full px-3 py-1.5 text-xs font-bold flex items-center gap-1" title="Włącz lub wyłącz dźwięk">
+                    <span id="sound-icon">🔊</span>
+                </button>
+                <button onclick="openRestartModal()" class="btn-blush rounded-full px-3 py-1.5 text-xs font-bold" title="Zacznij od nowa">
+                    ↻
+                </button>
+            </div>
+        </header>
+
+        <!-- Wskaźnik etapu na telefonach/tabletach -->
+        <div class="lg:hidden flex justify-center mb-3">
+            <div id="mobile-stage-badge" class="bg-white/80 backdrop-blur-md border border-rose-200 rounded-full px-4 py-1 text-xs font-bold text-rose-700 shadow-sm">
+                🎀 Etap: Mak &amp; Brama Kampusu
+            </div>
+        </div>
+
+        <!-- =========================================================
+             GŁÓWNA SCENA GRY
+             ========================================================= -->
+        <main id="game-stage" class="flex-1 flex flex-col justify-center">
+
+            <!-- 1. EKRAN TYTUŁOWY -->
+            <section id="screen-title" class="velvet-card p-6 sm:p-10 text-center anim-enter relative overflow-hidden">
+                <!-- Subtelna poświata dekoracyjna -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-rose-300/25 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-pink-400/20 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 bg-rose-100/90 border border-rose-200 text-rose-700 text-xs font-bold px-4 py-1.5 rounded-full mb-5 tracking-wider uppercase shadow-sm">
+                        <span>🎀</span>
+                        <span>Część I • Kampus Tajemniczej Edyty</span>
+                        <span>🐾</span>
+                    </div>
+
+                    <h2 class="font-editorial text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-rose-950 leading-[1.12] mb-4">
+                        Wojowniczka Oliwia,<br>
+                        <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-pink-600 to-red-600">
+                            Ola &amp; Kuba kontra Edyta
+                        </span>
+                    </h2>
+
+                    <p class="text-sm sm:text-base text-rose-900/80 max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
+                        Na koszmarnym kampusie weterynarii dzieją się rzeczy, których nikt już nawet nie próbuje tłumaczyć.
+                        Z ulicy wbiegają małe, bezdomne pieski i znikają w mroźnej chłodni, z komnaty Biosyfu bije fala obezwładniającej nudy,
+                        a w lesie w drodze na zajęcia gra podejrzany rap wygenerowany przez zepsute AI.
+                        Pora złapać paragon z Maka na kawę za złotówkę i zrobić z tym porządek.
+                    </p>
+
+                    <!-- Eleganckie karty bohaterów -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-2xl mx-auto mb-8">
+                        <div class="inner-glass rounded-3xl p-3 sm:p-4 hover:-translate-y-1.5 transition-transform duration-300">
+                            <div id="title-svg-oliwia" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto anim-float"></div>
+                            <h3 class="font-editorial text-sm sm:text-lg font-bold text-rose-950 mt-2">Oliwia</h3>
+                            <p class="text-[11px] sm:text-xs font-semibold text-rose-500 mt-0.5">Wojowniczka od Piesków</p>
+                        </div>
+
+                        <div class="inner-glass rounded-3xl p-3 sm:p-4 hover:-translate-y-1.5 transition-transform duration-300">
+                            <div id="title-svg-ola" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto anim-float" style="animation-delay: 0.45s;"></div>
+                            <h3 class="font-editorial text-sm sm:text-lg font-bold text-rose-950 mt-2">Ola</h3>
+                            <p class="text-[11px] sm:text-xs font-semibold text-rose-500 mt-0.5">Łowczyni Paragonów</p>
+                        </div>
+
+                        <div class="inner-glass rounded-3xl p-3 sm:p-4 hover:-translate-y-1.5 transition-transform duration-300">
+                            <div id="title-svg-kuba" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto anim-float" style="animation-delay: 0.9s;"></div>
+                            <h3 class="font-editorial text-sm sm:text-lg font-bold text-rose-950 mt-2">Kuba</h3>
+                            <p class="text-[11px] sm:text-xs font-semibold text-rose-500 mt-0.5">Wsparcie Moralne &amp; Chaos</p>
+                        </div>
+                    </div>
+
+                    <!-- Przyciski startowe -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <button onclick="startGame()" class="btn-crimson text-base sm:text-lg font-bold px-9 py-4 rounded-2xl w-full sm:w-auto">
+                            💖 Rozpocznij Wyprawę
+                        </button>
+                        <button onclick="toggleLoreBox()" class="btn-blush text-sm font-bold px-6 py-4 rounded-2xl w-full sm:w-auto">
+                            📜 O co właściwie chodzi?
+                        </button>
+                    </div>
+
+                    <!-- Rozwijana karteczka z kontekstem -->
+                    <div id="lore-box" class="hidden mt-6 inner-glass rounded-2xl p-4 sm:p-5 text-left text-xs sm:text-sm text-rose-900/90 max-w-2xl mx-auto leading-relaxed">
+                        <p class="font-bold text-rose-700 mb-1.5">🎀 Krótki briefing przed wejściem na kampus:</p>
+                        <p>
+                            Plan jest prosty, choć szanse na zachowanie zdrowia psychicznego są niewielkie:
+                            najpierw ogarniamy <strong>paragony z McDonalda</strong> na kawę za złotówkę z ankiety (bo bez tego nie przeżyjemy Biosyfu),
+                            potem przebijamy się przez <strong>Sapałę i jego przydupasa (Bolka i Lolka)</strong>,
+                            przechodzimy przez <strong>Las Zatok</strong> z nawiedzonym rapem od AI,
+                            ratujemy bezdomne pieski sprzed samej <strong>Chłodni</strong> i na końcu wbijamy do groty z łóżkiem,
+                            gdzie urzęduje najbardziej tajemnicza osoba na całym wydziale — <strong>Królowa Edyta</strong>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. EKRAN FABULARNY / VISUAL NOVEL -->
+            <section id="screen-story" class="hidden velvet-card p-5 sm:p-8 anim-enter">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span id="story-location" class="bg-gradient-to-r from-rose-600 to-pink-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-sm">
+                        📍 Lokacja
+                    </span>
+                    <span id="story-inventory-pill" class="bg-white/80 border border-rose-200 text-rose-800 text-xs font-semibold px-3.5 py-1.5 rounded-full">
+                        🎒 Ekwipunek: Brak paragonów
+                    </span>
+                </div>
+
+                <!-- Scena z ilustracją SVG -->
+                <div id="story-scene-art" class="w-full rounded-3xl border border-rose-200/80 bg-gradient-to-b from-white/85 via-rose-50/85 to-pink-100/75 p-5 sm:p-7 mb-5 flex flex-wrap items-center justify-center gap-4 sm:gap-6 min-h-[195px] relative overflow-hidden shadow-inner">
+                </div>
+
+                <!-- Pole dialogowe -->
+                <div class="inner-glass rounded-3xl p-5 sm:p-6 mb-5">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+                        <span id="story-speaker-badge" class="bg-rose-600 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-sm">
+                            Narrator
+                        </span>
+                        <span id="story-mood" class="text-xs font-medium text-rose-400 italic"></span>
+                    </div>
+                    <p id="story-text" class="text-[15px] sm:text-[17px] font-semibold text-rose-950 leading-relaxed min-h-[64px]">
+                    </p>
+                    <p id="story-sarcasm" class="hidden mt-3 text-xs sm:text-sm font-medium text-rose-700 bg-rose-50/90 border-l-[3px] border-rose-400 px-3.5 py-2.5 rounded-r-xl">
+                    </p>
+                </div>
+
+                <!-- Opcje wyboru -->
+                <div id="story-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                </div>
+            </section>
+
+            <!-- 3. EKRAN WALKI TUROWEJ RPG (BIOSYF & GROTA EDYTY) -->
+            <section id="screen-battle" class="hidden velvet-card p-4 sm:p-7 anim-enter">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span id="battle-act-badge" class="inline-block bg-rose-100 border border-rose-300 text-rose-700 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                            ⚔️ Starcie
+                        </span>
+                        <h2 id="battle-boss-name" class="font-editorial text-2xl sm:text-3xl font-bold text-rose-950 mt-1">
+                            Boss
+                        </h2>
+                    </div>
+
+                    <div id="battle-special-meter" class="bg-white/85 border border-rose-200 rounded-2xl px-4 py-2 text-right shadow-sm">
+                        <div id="battle-special-label" class="text-[10px] font-bold text-rose-400 uppercase tracking-wider">Status</div>
+                        <div id="battle-special-value" class="font-editorial text-lg font-bold text-rose-700">0%</div>
+                    </div>
+                </div>
+
+                <!-- Arena Bossa -->
+                <div id="battle-arena" class="relative rounded-3xl border border-rose-200 bg-gradient-to-b from-rose-100/80 via-white/75 to-pink-200/70 p-4 sm:p-6 mb-4 overflow-hidden shadow-inner">
+                    <div id="boss-speech" class="boss-quote-bubble px-4 py-3 text-center max-w-xl mx-auto mb-6 text-xs sm:text-sm font-semibold text-rose-950 leading-snug">
+                        „...”
+                    </div>
+
+                    <div id="boss-sprite-wrap" class="relative flex justify-center items-center min-h-[155px] sm:min-h-[185px]">
+                        <div id="boss-svg" class="w-52 sm:w-64 transition-transform"></div>
+                    </div>
+
+                    <!-- HP Bossa -->
+                    <div class="max-w-md mx-auto mt-4">
+                        <div class="flex justify-between text-xs font-bold text-rose-900 mb-1">
+                            <span id="boss-status-text">❤️ Wytrzymałość</span>
+                            <span id="boss-hp-text">100 / 100</span>
+                        </div>
+                        <div class="w-full h-4 bg-white/90 rounded-full border border-rose-300 overflow-hidden p-0.5 shadow-inner">
+                            <div id="boss-hp-bar" class="bar-smooth h-full rounded-full bg-gradient-to-r from-red-600 via-rose-500 to-pink-400" style="width: 100%;"></div>
+                        </div>
+
+                        <!-- Tarcza z Kołdry (u Edyty) -->
+                        <div id="boss-shield-wrap" class="hidden mt-2.5">
+                            <div class="flex justify-between text-[11px] font-bold text-fuchsia-800 mb-0.5">
+                                <span>🛏️ Tarcza z Różowej Kołdry</span>
+                                <span id="boss-shield-text">0</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/90 rounded-full border border-fuchsia-300 overflow-hidden">
+                                <div id="boss-shield-bar" class="bar-smooth h-full bg-gradient-to-r from-fuchsia-500 to-pink-400" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dziennik Walki -->
+                <div id="battle-log" class="inner-glass rounded-2xl p-3.5 mb-4 text-xs sm:text-sm font-medium text-rose-950 min-h-[58px] max-h-[84px] overflow-y-auto rose-scroll leading-relaxed">
+                </div>
+
+                <!-- Paski Drużyny -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <div class="bg-white/80 border border-rose-200 rounded-2xl p-3">
+                        <div class="flex justify-between text-xs font-bold text-rose-900 mb-1.5">
+                            <span>💖 Chęć do Życia Drużyny</span>
+                            <span id="party-hp-text">120 / 120</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-rose-50 rounded-full border border-rose-200 overflow-hidden">
+                            <div id="party-hp-bar" class="bar-smooth h-full bg-gradient-to-r from-rose-500 to-pink-400" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/80 border border-rose-200 rounded-2xl p-3">
+                        <div class="flex justify-between text-xs font-bold text-rose-900 mb-1.5">
+                            <span>🐾 Pasek Zrywu Pufersa</span>
+                            <span id="party-ult-text">0%</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-rose-50 rounded-full border border-rose-200 overflow-hidden">
+                            <div id="party-ult-bar" class="bar-smooth h-full bg-gradient-to-r from-amber-400 via-rose-500 to-pink-600" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Przyciski Akcji Bojowych -->
+                <div id="battle-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button id="act-oliwia" onclick="playerBattleAction('oliwia')" class="btn-crimson rounded-2xl p-3.5 text-left flex items-center gap-3">
+                        <span class="text-xl bg-white/20 rounded-xl w-11 h-11 flex items-center justify-center shrink-0">🎀</span>
+                        <div>
+                            <div id="act-oliwia-title" class="text-sm font-bold leading-tight">Oliwia: Cios Różowym Stetoskopem</div>
+                            <div id="act-oliwia-desc" class="text-[11px] opacity-90 font-medium mt-0.5">Konkretne obrażenia + szansa na kryt</div>
+                        </div>
+                    </button>
+
+                    <button id="act-ola" onclick="playerBattleAction('ola')" class="btn-crimson rounded-2xl p-3.5 text-left flex items-center gap-3" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);">
+                        <span class="text-xl bg-white/20 rounded-xl w-11 h-11 flex items-center justify-center shrink-0">☕</span>
+                        <div>
+                            <div id="act-ola-title" class="text-sm font-bold leading-tight">Ola: Kawa z Maka za 1 zł</div>
+                            <div id="act-ola-desc" class="text-[11px] opacity-90 font-medium mt-0.5">Stawia ekipę na nogi + zadaje dmg</div>
+                        </div>
+                    </button>
+
+                    <button id="act-kuba" onclick="playerBattleAction('kuba')" class="btn-crimson rounded-2xl p-3.5 text-left flex items-center gap-3" style="background: linear-gradient(135deg, #f43f5e 0%, #9f1239 100%);">
+                        <span class="text-xl bg-white/20 rounded-xl w-11 h-11 flex items-center justify-center shrink-0">😵</span>
+                        <div>
+                            <div id="act-kuba-title" class="text-sm font-bold leading-tight">Kuba: Strategiczne Nieogarnianie</div>
+                            <div id="act-kuba-desc" class="text-[11px] opacity-90 font-medium mt-0.5">Zbija wroga z tropu i ładuje Zryw!</div>
+                        </div>
+                    </button>
+
+                    <button id="act-ult" onclick="playerBattleAction('ult')" disabled class="btn-royal-ult rounded-2xl p-3.5 text-left flex items-center gap-3">
+                        <span class="text-xl bg-white/25 rounded-xl w-11 h-11 flex items-center justify-center shrink-0">🐶</span>
+                        <div>
+                            <div id="act-ult-title" class="text-sm font-bold leading-tight">ULTIMATE: Szarża Pufersa!</div>
+                            <div id="act-ult-desc" class="text-[11px] opacity-95 font-medium mt-0.5">Wymaga 100% paska Zrywu</div>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4. EKRAN RAP BATTLE (AKT II: LAS ZATOK — HALUCYNACJA AI) -->
+            <section id="screen-rap" class="hidden velvet-card p-5 sm:p-8 anim-enter">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="inline-block bg-fuchsia-100 border border-fuchsia-300 text-fuchsia-800 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                            🌲 Akt II • Las Zatok (Sinus Concha)
+                        </span>
+                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-rose-950 mt-1">
+                            Rap Bitwa z Halucynującym AI
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button id="btn-rap-beat" onclick="toggleRapBeat()" class="btn-blush rounded-full px-3.5 py-1.5 text-xs font-bold">
+                            🎵 Bit: Gra
+                        </button>
+                        <div class="bg-rose-100 border border-rose-200 rounded-full px-3 py-1.5 text-xs font-bold text-rose-800">
+                            Zwrotka <span id="rap-round-num">1</span>/3
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Neonowo-karmazynowa scena leśna -->
+                <div class="rounded-3xl border border-rose-400/50 bg-gradient-to-br from-[#3b0417] via-[#700a2d] to-[#9f1239] text-white p-5 sm:p-6 mb-5 relative overflow-hidden shadow-xl">
+                    <!-- Equalizer w tle -->
+                    <div class="absolute bottom-0 left-0 right-0 h-24 flex items-end justify-around gap-1.5 px-5 opacity-25 pointer-events-none">
+                        <div class="w-2.5 bg-pink-300 rounded-t-full" style="animation: eqBar 0.44s infinite;"></div>
+                        <div class="w-2.5 bg-rose-400 rounded-t-full" style="animation: eqBar 0.62s infinite;"></div>
+                        <div class="w-2.5 bg-pink-200 rounded-t-full" style="animation: eqBar 0.36s infinite;"></div>
+                        <div class="w-2.5 bg-red-300 rounded-t-full" style="animation: eqBar 0.54s infinite;"></div>
+                        <div class="w-2.5 bg-fuchsia-300 rounded-t-full" style="animation: eqBar 0.48s infinite;"></div>
+                        <div class="w-2.5 bg-pink-400 rounded-t-full" style="animation: eqBar 0.68s infinite;"></div>
+                        <div class="w-2.5 bg-rose-300 rounded-t-full" style="animation: eqBar 0.40s infinite;"></div>
+                        <div class="w-2.5 bg-pink-300 rounded-t-full" style="animation: eqBar 0.56s infinite;"></div>
+                        <div class="w-2.5 bg-rose-400 rounded-t-full" style="animation: eqBar 0.46s infinite;"></div>
+                    </div>
+
+                    <div class="relative z-10 flex flex-col sm:flex-row items-center gap-5">
+                        <div id="rap-mc-svg" class="w-32 h-32 sm:w-36 sm:h-36 shrink-0 anim-beat"></div>
+                        <div class="flex-1 text-center sm:text-left">
+                            <span class="inline-block bg-white/15 backdrop-blur-sm border border-pink-300/40 text-pink-100 text-[11px] font-bold px-3 py-1 rounded-full mb-2.5">
+                                🤖 ZEPSUTE AI (ZAMIAST NOTATEK) NAWIJA:
+                            </span>
+                            <blockquote id="rap-verse" class="font-editorial italic text-xl sm:text-2xl font-bold text-rose-50 leading-snug mb-3.5">
+                                „Zatoki, zatoki, zatoki concha, zatoki!”
+                            </blockquote>
+                            <div class="flex items-center justify-center sm:justify-start gap-2.5">
+                                <span class="text-[11px] font-bold text-pink-200 uppercase tracking-wider">🔥 Flow Ekipy:</span>
+                                <div class="w-40 h-3 bg-black/35 rounded-full border border-pink-300/40 overflow-hidden">
+                                    <div id="rap-hype-bar" class="bar-smooth h-full bg-gradient-to-r from-amber-300 via-pink-400 to-rose-400" style="width: 20%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reakcja lasu -->
+                <div id="rap-feedback" class="hidden mb-4 bg-rose-50 border border-rose-300 rounded-2xl p-3.5 text-center text-sm font-semibold text-rose-900">
+                </div>
+
+                <p id="rap-prompt-hero" class="text-xs sm:text-sm font-bold text-rose-700 mb-3 text-center">
+                    🎙️ Wybierz odpowiedź na ten absurd:
+                </p>
+                <div id="rap-choices" class="grid grid-cols-1 gap-2.5">
+                </div>
+            </section>
+
+            <!-- 5. EKRAN MINI-GRY ZRĘCZNOŚCIOWEJ (AKT III: CHŁODNIA & PIESKI) -->
+            <section id="screen-rescue" class="hidden velvet-card p-4 sm:p-7 anim-enter">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-block bg-red-100 border border-red-300 text-red-700 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                            🚨 Akt III • Alarm pod Chłodnią
+                        </span>
+                        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-rose-950 mt-1">
+                            Zatrzymaj Pieski z Ulicy! 🐾
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div class="bg-white/90 border border-rose-200 rounded-2xl px-3.5 py-1.5 text-xs font-bold text-rose-800 shadow-sm">
+                            Uratowane: <span id="rescue-saved-count" class="text-rose-600 text-sm font-extrabold">0</span> / 10
+                        </div>
+                        <div class="bg-sky-50 border border-sky-200 rounded-2xl px-3.5 py-1.5 text-xs font-bold text-sky-900 shadow-sm">
+                            W chłodni: <span id="rescue-lost-count">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm font-medium text-rose-900/85 bg-white/75 border border-rose-200/80 rounded-2xl px-4 py-2.5 mb-3">
+                    👆 <strong>Klikaj lub tapaj</strong> na pieski wbiegające z ulicy, zanim dotrą do mroźnych drzwi Chłodni po prawej!
+                    Rzucasz im chrupki <em>Puffy</em> i zawracasz je prosto w ramiona Oliwii. Omijaj bure chmury nudy z Biosyfu!
+                </p>
+
+                <!-- Responsywny kontener Canvas -->
+                <div id="rescue-canvas-wrap" class="relative w-full h-[300px] sm:h-[370px] rounded-3xl border-2 border-rose-300/80 shadow-inner overflow-hidden bg-rose-50 mb-3">
+                    <canvas id="rescue-canvas"></canvas>
+
+                    <div id="rescue-overlay" class="absolute inset-0 bg-[#4c0519]/65 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center text-white">
+                        <div class="text-4xl mb-2 animate-bounce">🐶💨❄️</div>
+                        <h3 class="font-editorial text-2xl sm:text-3xl font-bold mb-2">Pieski wbiegają z ulicy!</h3>
+                        <p class="text-xs sm:text-sm max-w-md mb-5 text-rose-100 leading-relaxed">
+                            Zaledwie wejdą przez bramę, od razu ciągnie je w stronę mroźnej chłodni Edyty.
+                            Dotykaj każdego pieska, żeby rzucić mu garść karmy <em>Puffy</em> i bezpiecznie go zawrócić!
+                        </p>
+                        <button onclick="startRescueMinigame()" class="btn-crimson text-sm sm:text-base font-bold px-7 py-3.5 rounded-2xl">
+                            💖 Start Akcji Ratunkowej
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div id="rescue-status-msg" class="text-xs sm:text-sm font-semibold text-rose-700">
+                        🐾 Pufers szczeka ostrzegawczo — zaraz zaczynamy!
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. EKRAN ZWYCIĘSTWA + SCENA PO NAPISACH (TEASER JKN) -->
+            <section id="screen-victory" class="hidden velvet-card p-6 sm:p-9 text-center anim-enter">
+                <div class="inline-flex items-center gap-2 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md mb-4 uppercase tracking-wider">
+                    👑 Kampus Wyzwolony • Wszystkie Pieski Bezpieczne
+                </div>
+
+                <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-rose-950 mb-3">
+                    Królowa Edyta Pokonana! 💖
+                </h2>
+
+                <p class="text-sm sm:text-base text-rose-900/85 max-w-2xl mx-auto mb-6 leading-relaxed font-medium">
+                    Szarża uratowanych piesków z Pufersem na czele przełamała barierę niezrozumiałej łaciny i zwaliła różową kołdrę z łóżka.
+                    Drzwi chłodni zostały otwarte raz na zawsze, a każde bezdomne psisko z ulicy ma teraz ciepłe posłanie i dożywotni zapas karmy <em>Puffy</em>.
+                </p>
+
+                <!-- Epilog postaci -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-3xl mx-auto mb-6">
+                    <div class="inner-glass rounded-2xl p-4">
+                        <h4 class="font-editorial font-bold text-base text-rose-900">👑 Królowa Edyta</h4>
+                        <p class="text-xs font-medium text-rose-900/80 mt-1 leading-relaxed">
+                            Nadal pozostaje absolutnie tajemnicza i nikt do końca nie wie, co miała na myśli w tej łacinie — ale przynajmniej oddała klucze do chłodni i głaszcze szczeniaki ze swojego łóżka.
+                        </p>
+                    </div>
+                    <div class="inner-glass rounded-2xl p-4">
+                        <h4 class="font-editorial font-bold text-base text-rose-900">🧪 Sapała i jego przydupas (Bolek i Lolek)</h4>
+                        <p class="text-xs font-medium text-rose-900/80 mt-1 leading-relaxed">
+                            Komnata Biosyfu wciąż jest nudna jak flaki z olejem, ale od kiedy ich czary przestały działać, zajęcia kończą się wreszcie 20 minut wcześniej.
+                        </p>
+                    </div>
+                    <div class="inner-glass rounded-2xl p-4">
+                        <h4 class="font-editorial font-bold text-base text-rose-900">🌲 Las Zatok (Sinus Concha)</h4>
+                        <p class="text-xs font-medium text-rose-900/80 mt-1 leading-relaxed">
+                            Droga na zajęcia już zawsze brzmi jak ten jeden przeklęty kawałek od AI. Czasem wiatr nadal szepcze między drzewami: <em>„zatoki, zatoki, zatoki concha...”</em>.
+                        </p>
+                    </div>
+                    <div class="inner-glass rounded-2xl p-4">
+                        <h4 class="font-editorial font-bold text-base text-rose-900">🧾 Ekipa (Oliwia, Ola &amp; Kuba)</h4>
+                        <p id="victory-rank" class="text-xs font-bold text-rose-600 mt-1 leading-relaxed">
+                            Świętują zwycięstwo w Maku. Kuba właśnie znalazł pod stolikiem kolejny paragon na kawę za złotówkę.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Statystyki -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-7">
+                    <div class="bg-white/85 border border-rose-200 rounded-2xl p-3 shadow-sm">
+                        <div class="text-xl">🐾</div>
+                        <div id="stat-puppies" class="font-editorial text-2xl font-bold text-rose-800">10</div>
+                        <div class="text-[11px] font-semibold text-rose-500">Uratowane Pieski</div>
+                    </div>
+                    <div class="bg-white/85 border border-rose-200 rounded-2xl p-3 shadow-sm">
+                        <div class="text-xl">☕</div>
+                        <div id="stat-coffees" class="font-editorial text-2xl font-bold text-rose-800">1</div>
+                        <div class="text-[11px] font-semibold text-rose-500">Kawy za 1 zł</div>
+                    </div>
+                    <div class="bg-white/85 border border-rose-200 rounded-2xl p-3 shadow-sm">
+                        <div class="text-xl">🐶</div>
+                        <div id="stat-pets" class="font-editorial text-2xl font-bold text-rose-800">0</div>
+                        <div class="text-[11px] font-semibold text-rose-500">Głaski Pufersa</div>
+                    </div>
+                    <div class="bg-white/85 border border-rose-200 rounded-2xl p-3 shadow-sm">
+                        <div class="text-xl">🤯</div>
+                        <div id="stat-latin" class="font-editorial text-2xl font-bold text-rose-800">-90%</div>
+                        <div class="text-[11px] font-semibold text-rose-500">Ogarnięcie Łaciny</div>
+                    </div>
+                </div>
+
+                <!-- Przyciski końcowe -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-7">
+                    <button onclick="copyVictoryReport()" class="btn-blush px-6 py-3.5 rounded-2xl text-sm font-bold w-full sm:w-auto">
+                        📋 Skopiuj Podsumowanie
+                    </button>
+                    <button onclick="resetGameFull()" class="btn-crimson px-8 py-3.5 rounded-2xl text-sm sm:text-base font-bold w-full sm:w-auto">
+                        ↻ Zagraj Ponownie
+                    </button>
+                </div>
+
+                <!-- SEKRETNA SCENA PO NAPISACH: TEASER CZĘŚCI II (JKN) -->
+                <div class="max-w-2xl mx-auto rounded-3xl bg-gradient-to-r from-[#4c0519] via-[#881337] to-[#4c0519] text-rose-100 p-4 sm:p-5 border border-rose-400/50 shadow-xl">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="text-left">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-rose-300">🎬 Scena po napisach</span>
+                            <p class="font-editorial italic text-base sm:text-lg text-white mt-0.5">
+                                „Myśleliście, że na kampusie jest tylko jedna wiedźma...?”
+                            </p>
+                        </div>
+                        <button onclick="openJknTeaser()" class="bg-white/15 hover:bg-white/25 border border-rose-300/60 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer shrink-0">
+                            👁️ Zobacz zwiastun Cz. II
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- STOPKA -->
+        <footer class="mt-5 text-center text-[11px] font-semibold text-rose-800/65 pb-16 sm:pb-2">
+            Kroniki Weterynarii • Dla Oliwii, Oli, Kuby i Pufersa 🎀🐾
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         INTERAKTYWNY TOWARZYSZ: PIESEK PUFERS (JAK KARMA PUFFY!)
+         ========================================================= -->
+    <div class="fixed bottom-3.5 right-3.5 z-40 flex flex-col items-end">
+        <div id="pufers-bubble" class="hidden mb-2.5 bg-white/95 backdrop-blur-md border border-rose-300 rounded-2xl rounded-br-sm px-4 py-2.5 text-xs font-semibold text-rose-950 shadow-xl max-w-[245px] leading-snug">
+            Hau! Jestem Pufers. Masz może chrupka Puffy albo paragon z Maka?
+        </div>
+        <button onclick="petPufers()" class="group bg-gradient-to-r from-rose-600 via-pink-500 to-rose-500 hover:brightness-110 text-white border-2 border-white/90 rounded-full pl-3 pr-3.5 py-2 shadow-xl flex items-center gap-2 transition-transform active:scale-95 cursor-pointer" title="Pogłaszcz Pufersa!">
+            <span class="text-lg group-hover:animate-bounce">🐶</span>
+            <span class="text-xs sm:text-sm font-bold tracking-tight">Pufers</span>
+            <span id="pet-count-badge" class="bg-white text-rose-600 text-[11px] font-extrabold px-2 py-0.5 rounded-full shadow-inner">0</span>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         ELEGANCKI MODAL (BEZ ALERT/CONFIRM) & TOAST
+         ========================================================= -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-[#3b0417]/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="velvet-card p-6 sm:p-7 max-w-md w-full text-center anim-enter">
+            <div id="modal-emoji" class="text-5xl mb-2.5">🎀</div>
+            <h3 id="modal-title" class="font-editorial text-2xl font-bold text-rose-950 mb-2">Uwaga</h3>
+            <p id="modal-body" class="text-sm font-medium text-rose-900/85 mb-6 leading-relaxed"></p>
+            <div id="modal-buttons" class="flex flex-wrap justify-center gap-2.5"></div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-rose-950/95 text-rose-50 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-2xl border border-rose-400/50 backdrop-blur-md">
+    </div>
+
+    <!-- =========================================================
+         SILNIK GRY (JAVASCRIPT)
+         ========================================================= -->
+    <script>
+        /* =========================================================
+           1. STAN GRY
+           ========================================================= */
+        const state = {
+            soundEnabled: true,
+            audioStarted: false,
+            stage: 0, // 0: Mak & Brama, 1: Biosyf, 2: Las Zatok, 3: Chłodnia, 4: Grota Edyty
+            puppiesSaved: 0,
+            puppiesLostToFreezer: 0,
+            mcCoffees: 0, // Liczba kaw z Maka za 1 zł z ankiety
+            petCount: 0,  // Głaski Pufersa
+            inventory: ['Różowy Fartuch'],
+            bonusDamage: 0,
+            latinComprehension: 0,
+            rapFlow: 20,
+            rapRound: 0,
+            rapBeatPlaying: false,
+            rapLoop: null,
+            battle: {
+                active: false,
+                bossId: null,
+                turnLocked: false,
+                partyHp: 120,
+                partyMaxHp: 120,
+                ultCharge: 0,
+                bossHp: 140,
+                bossMaxHp: 140,
+                bossShield: 0,
+                bossMaxShield: 0,
+                shieldTriggered: false,
+                stunned: false
+            }
+        };
+
+        /* =========================================================
+           2. SYSTEM DŹWIĘKOWY (TONE.JS)
+           ========================================================= */
+        let synthPop, synthHit, synthBass, synthSnare;
+
+        async function initAudio() {
+            if (state.audioStarted || !state.soundEnabled) return;
+            try {
+                await Tone.start();
+                synthPop = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.01, decay: 0.14, sustain: 0.05, release: 0.25 }
+                }).toDestination();
+                synthPop.volume.value = -11;
+
+                synthHit = new Tone.MembraneSynth().toDestination();
+                synthHit.volume.value = -9;
+
+                synthBass = new Tone.MonoSynth({
+                    oscillator: { type: 'sawtooth' },
+                    filter: { Q: 2, type: 'lowpass', frequency: 450 },
+                    envelope: { attack: 0.01, decay: 0.18, sustain: 0.2, release: 0.2 }
+                }).toDestination();
+                synthBass.volume.value = -14;
+
+                synthSnare = new Tone.NoiseSynth({
+                    noise: { type: 'white' },
+                    envelope: { attack: 0.005, decay: 0.08, sustain: 0 }
+                }).toDestination();
+                synthSnare.volume.value = -19;
+
+                state.audioStarted = true;
+            } catch (err) {
+                console.warn('Audio wymaga kliknięcia:', err);
+            }
+        }
+
+        function playSfx(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!state.audioStarted) {
+                    initAudio();
+                    return;
+                }
+                const now = Tone.now();
+                if (type === 'click') {
+                    synthPop.triggerAttackRelease('E5', '16n', now);
+                } else if (type === 'bark') {
+                    synthPop.triggerAttackRelease(['G5', 'B5'], '16n', now);
+                    synthPop.triggerAttackRelease('D6', '16n', now + 0.08);
+                } else if (type === 'receipt') {
+                    synthPop.triggerAttackRelease('A5', '16n', now);
+                    synthPop.triggerAttackRelease('E6', '16n', now + 0.07);
+                } else if (type === 'hit') {
+                    synthHit.triggerAttackRelease('C2', '8n', now);
+                    synthPop.triggerAttackRelease('D4', '16n', now);
+                } else if (type === 'heal') {
+                    synthPop.triggerAttackRelease('C5', '16n', now);
+                    synthPop.triggerAttackRelease('E5', '16n', now + 0.08);
+                    synthPop.triggerAttackRelease('G5', '8n', now + 0.16);
+                } else if (type === 'latin') {
+                    synthPop.triggerAttackRelease(['C3', 'Eb3', 'Gb3'], '4n', now);
+                } else if (type === 'ult') {
+                    ['C5', 'E5', 'G5', 'B5', 'E6'].forEach((n, i) => synthPop.triggerAttackRelease(n, '8n', now + i * 0.065));
+                } else if (type === 'freeze') {
+                    synthPop.triggerAttackRelease(['A4', 'E4'], '8n', now);
+                } else if (type === 'win') {
+                    ['C5', 'E5', 'G5', 'B5', 'C6'].forEach((n, i) => synthPop.triggerAttackRelease(n, '4n', now + i * 0.1));
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+            if (!state.soundEnabled) stopRapBeat();
+            else { initAudio(); playSfx('click'); }
+        }
+
+        function startRapBeat() {
+            if (!state.soundEnabled) return;
+            initAudio().then(() => {
+                stopRapBeat();
+                if (!state.audioStarted) return;
+                try {
+                    Tone.Transport.bpm.value = 98;
+                    let step = 0;
+                    const bassLine = ['C2', null, 'C2', 'Eb2', null, 'G1', 'C2', 'Bb1'];
+                    state.rapLoop = new Tone.Loop((time) => {
+                        if (!state.soundEnabled) return;
+                        if (step % 4 === 0 || step === 6) synthHit.triggerAttackRelease('C1', '16n', time);
+                        if (step % 4 === 2) synthSnare.triggerAttackRelease('16n', time);
+                        const n = bassLine[step % bassLine.length];
+                        if (n) synthBass.triggerAttackRelease(n, '16n', time);
+                        step = (step + 1) % 8;
+                    }, '8n').start(0);
+                    Tone.Transport.start();
+                    state.rapBeatPlaying = true;
+                    updateRapBeatBtn();
+                } catch (e) {}
+            });
+        }
+
+        function stopRapBeat() {
+            try {
+                if (state.rapLoop) {
+                    state.rapLoop.stop();
+                    state.rapLoop.dispose();
+                    state.rapLoop = null;
+                }
+                Tone.Transport.stop();
+            } catch (e) {}
+            state.rapBeatPlaying = false;
+            updateRapBeatBtn();
+        }
+
+        function toggleRapBeat() {
+            if (state.rapBeatPlaying) stopRapBeat();
+            else {
+                if (!state.soundEnabled) toggleSound();
+                startRapBeat();
+            }
+        }
+
+        function updateRapBeatBtn() {
+            const btn = document.getElementById('btn-rap-beat');
+            if (btn) btn.textContent = state.rapBeatPlaying ? '🎵 Bit: Gra' : '🔇 Bit: Pauza';
+        }
+
+        /* =========================================================
+           3. DOPRACOWANE ILUSTRACJE WEKTOROWE (SVG Z GRADIENTAMI)
+           ========================================================= */
+        const SVGS = {
+            oliwia: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                    <defs>
+                        <linearGradient id="bgOliwia" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff1f5"/>
+                            <stop offset="100%" stop-color="#fecdd3"/>
+                        </linearGradient>
+                        <linearGradient id="coatOliwia" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fb7185"/>
+                            <stop offset="100%" stop-color="#e11d48"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="53" fill="url(#bgOliwia)" stroke="#fb7185" stroke-width="2.5"/>
+                    <!-- Włosy -->
+                    <path d="M26 68 C22 26, 98 26, 94 68 L96 95 Q60 104 24 95 Z" fill="#5c2432"/>
+                    <!-- Satynowa kokarda -->
+                    <path d="M43 24 Q52 30 60 32 Q52 38 43 40 Z M77 24 Q68 30 60 32 Q68 38 77 40 Z" fill="#e11d48" stroke="#fff" stroke-width="1.5"/>
+                    <circle cx="60" cy="32" r="4.5" fill="#fda4af" stroke="#fff" stroke-width="1"/>
+                    <!-- Twarz -->
+                    <circle cx="60" cy="59" r="23" fill="#ffebe0"/>
+                    <!-- Grzywka -->
+                    <path d="M38 50 Q50 37 62 47 Q72 37 82 50 Q78 33 60 33 Q42 33 38 50 Z" fill="#5c2432"/>
+                    <!-- Oczy -->
+                    <circle cx="51" cy="58" r="3.8" fill="#3b0724"/>
+                    <circle cx="69" cy="58" r="3.8" fill="#3b0724"/>
+                    <circle cx="52.3" cy="56.7" r="1.4" fill="#fff"/>
+                    <circle cx="70.3" cy="56.7" r="1.4" fill="#fff"/>
+                    <!-- Rumieńce -->
+                    <ellipse cx="44" cy="64" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.55"/>
+                    <ellipse cx="76" cy="64" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.55"/>
+                    <!-- Pewny uśmiech -->
+                    <path d="M54 68 Q60 73 66 68" stroke="#be123c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <!-- Fartuch i stetoskop -->
+                    <path d="M36 86 Q60 80 84 86 L88 109 Q60 116 32 109 Z" fill="url(#coatOliwia)"/>
+                    <path d="M48 84 C48 99, 72 99, 72 84" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <circle cx="60" cy="99" r="5" fill="#ffe4ec" stroke="#9f1239" stroke-width="2"/>
+                </svg>`,
+
+            ola: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                    <defs>
+                        <linearGradient id="bgOla" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff5f8"/>
+                            <stop offset="100%" stop-color="#fbcfe8"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="53" fill="url(#bgOla)" stroke="#f472b6" stroke-width="2.5"/>
+                    <!-- Włosy -->
+                    <path d="M27 62 C25 22, 95 22, 93 62 L91 96 Q60 102 29 96 Z" fill="#d9925b"/>
+                    <!-- Twarz -->
+                    <circle cx="60" cy="59" r="22.5" fill="#ffece1"/>
+                    <!-- Delikatne okulary -->
+                    <circle cx="50" cy="58" r="7.5" fill="#ffffff77" stroke="#be123c" stroke-width="2"/>
+                    <circle cx="70" cy="58" r="7.5" fill="#ffffff77" stroke="#be123c" stroke-width="2"/>
+                    <line x1="57.5" y1="58" x2="62.5" y2="58" stroke="#be123c" stroke-width="2"/>
+                    <circle cx="50" cy="58" r="2.6" fill="#4c0519"/>
+                    <circle cx="70" cy="58" r="2.6" fill="#4c0519"/>
+                    <ellipse cx="43" cy="65" rx="4" ry="2.2" fill="#f472b6" opacity="0.5"/>
+                    <ellipse cx="77" cy="65" rx="4" ry="2.2" fill="#f472b6" opacity="0.5"/>
+                    <path d="M55 69 Q60 73 65 69" stroke="#be123c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <!-- Fartuch + Kubek kawy z Maka -->
+                    <path d="M36 86 Q60 80 84 86 L88 109 Q60 116 32 109 Z" fill="#f472b6"/>
+                    <rect x="73" y="83" width="18" height="22" rx="4" fill="#fff" stroke="#be123c" stroke-width="1.8"/>
+                    <rect x="71" y="81" width="22" height="4" rx="2" fill="#e11d48"/>
+                    <text x="82" y="98" text-anchor="middle" font-size="10" font-weight="900" fill="#f59e0b">1zł</text>
+                </svg>`,
+
+            kuba: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                    <defs>
+                        <linearGradient id="bgKuba" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff1f2"/>
+                            <stop offset="100%" stop-color="#fecdd3"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="53" fill="url(#bgKuba)" stroke="#fb7185" stroke-width="2.5"/>
+                    <!-- Czapka / fryzura -->
+                    <path d="M34 52 C34 25, 86 25, 86 52 Z" fill="#be123c"/>
+                    <rect x="74" y="42" width="19" height="6.5" rx="3" fill="#881337"/>
+                    <!-- Twarz -->
+                    <circle cx="60" cy="61" r="22.5" fill="#ffebe0"/>
+                    <!-- Sceptyczno-zdezorientowana mina -->
+                    <circle cx="51" cy="59" r="3.4" fill="#1e1b4b"/>
+                    <circle cx="69" cy="59" r="3.4" fill="#1e1b4b"/>
+                    <path d="M45 52 L56 54" stroke="#4c0519" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M64 54 L75 51" stroke="#4c0519" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M54 71 Q60 69 66 72" stroke="#9f1239" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <!-- Bluza + Paragon z Maka -->
+                    <path d="M36 86 Q60 81 84 86 L88 109 Q60 116 32 109 Z" fill="#e11d48"/>
+                    <path d="M26 83 L42 83 L42 106 L38 103 L34 106 L30 103 L26 106 Z" fill="#fff" stroke="#9f1239" stroke-width="1.5"/>
+                    <line x1="29" y1="89" x2="39" y2="89" stroke="#fda4af" stroke-width="2"/>
+                    <line x1="29" y1="94" x2="37" y2="94" stroke="#fda4af" stroke-width="2"/>
+                    <line x1="29" y1="99" x2="39" y2="99" stroke="#e11d48" stroke-width="2"/>
+                </svg>`,
+
+            pufers: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                    <circle cx="60" cy="60" r="50" fill="#fff1f5" stroke="#fb7185" stroke-width="2.5"/>
+                    <!-- Puszyste uszka -->
+                    <ellipse cx="30" cy="54" rx="12" ry="22" transform="rotate(16 30 54)" fill="#c98261" stroke="#7c4730" stroke-width="2"/>
+                    <ellipse cx="90" cy="54" rx="12" ry="22" transform="rotate(-16 90 54)" fill="#c98261" stroke="#7c4730" stroke-width="2"/>
+                    <!-- Głowa Pufersa -->
+                    <circle cx="60" cy="61" r="28" fill="#f6d1b3" stroke="#7c4730" stroke-width="2"/>
+                    <circle cx="48" cy="57" r="9.5" fill="#c98261" opacity="0.55"/>
+                    <!-- Błyszczące oczy -->
+                    <circle cx="49" cy="57" r="4.5" fill="#2b1710"/>
+                    <circle cx="71" cy="57" r="4.5" fill="#2b1710"/>
+                    <circle cx="50.5" cy="55.3" r="1.6" fill="#fff"/>
+                    <circle cx="72.5" cy="55.3" r="1.6" fill="#fff"/>
+                    <ellipse cx="42" cy="65" rx="4" ry="2.2" fill="#fb7185" opacity="0.6"/>
+                    <ellipse cx="78" cy="65" rx="4" ry="2.2" fill="#fb7185" opacity="0.6"/>
+                    <!-- Nosek i pyszczek -->
+                    <ellipse cx="60" cy="66" rx="5.5" ry="3.8" fill="#3b2016"/>
+                    <path d="M55 72 Q60 77 65 72" stroke="#3b2016" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M57 74 Q60 83 63 74 Z" fill="#f43f5e"/>
+                    <!-- Różowa obróżka z zawieszką Puffy -->
+                    <path d="M38 87 Q60 95 82 87" stroke="#e11d48" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <circle cx="60" cy="94" r="6" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+                    <text x="60" y="97.5" text-anchor="middle" font-size="8" font-weight="900" fill="#9f1239">P</text>
+                </svg>`,
+
+            bolekLolek: `
+                <svg viewBox="0 0 260 170" class="w-full h-full drop-shadow-lg">
+                    <defs>
+                        <linearGradient id="biosyfMist" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#fda4af" stop-opacity="0.25"/>
+                            <stop offset="50%" stop-color="#be123c" stop-opacity="0.25"/>
+                            <stop offset="100%" stop-color="#fda4af" stop-opacity="0.25"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="130" cy="148" rx="112" ry="14" fill="url(#biosyfMist)"/>
+
+                    <!-- SAPAŁA ("BOLEK") — aura niekończącego się wykładu i nudy -->
+                    <g transform="translate(22, 12)">
+                        <path d="M30 130 L34 64 Q58 54 82 64 L86 130 Z" fill="#fff1f5" stroke="#9f1239" stroke-width="2.5"/>
+                        <path d="M50 62 L58 84 L66 62" fill="#e11d48"/>
+                        <!-- Głowa -->
+                        <circle cx="58" cy="40" r="22" fill="#fde2d8" stroke="#9f1239" stroke-width="2"/>
+                        <!-- Zmęczone oczy + okulary -->
+                        <rect x="41" y="34" width="15" height="10" rx="3" fill="#fff" stroke="#4c0519" stroke-width="2"/>
+                        <rect x="60" y="34" width="15" height="10" rx="3" fill="#fff" stroke="#4c0519" stroke-width="2"/>
+                        <line x1="56" y1="39" x2="60" y2="39" stroke="#4c0519" stroke-width="2"/>
+                        <circle cx="48.5" cy="39" r="2" fill="#4c0519"/>
+                        <circle cx="67.5" cy="39" r="2" fill="#4c0519"/>
+                        <!-- Płaska linia nudy -->
+                        <line x1="50" y1="51" x2="66" y2="51" stroke="#881337" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Etykietka -->
+                        <rect x="18" y="102" width="80" height="21" rx="7" fill="#9f1239"/>
+                        <text x="58" y="116" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">SAPAŁA (BOLEK)</text>
+                    </g>
+
+                    <!-- PRZYDUPAS ("LOLEK") — mniejszy, trzyma stos nudnych kartek i probówkę -->
+                    <g transform="translate(142, 32)">
+                        <path d="M22 110 L26 56 Q46 48 66 56 L70 110 Z" fill="#ffe4ec" stroke="#be123c" stroke-width="2.5"/>
+                        <circle cx="46" cy="36" r="18" fill="#fde2d8" stroke="#be123c" stroke-width="2"/>
+                        <!-- Oczy wpatrzone w Sapałę -->
+                        <circle cx="38" cy="35" r="3" fill="#4c0519"/>
+                        <circle cx="52" cy="35" r="3" fill="#4c0519"/>
+                        <path d="M40 44 Q46 48 52 44" stroke="#9f1239" stroke-width="2" fill="none"/>
+                        <!-- Etykietka -->
+                        <rect x="2" y="84" width="88" height="20" rx="7" fill="#e11d48"/>
+                        <text x="46" y="97.5" text-anchor="middle" font-size="8.8" font-weight="800" fill="#fff">PRZYDUPAS (LOLEK)</text>
+                    </g>
+
+                    <!-- Chmurki nudy i biosyfu -->
+                    <text x="128" y="34" text-anchor="middle" font-size="18">💤</text>
+                    <text x="16" y="42" text-anchor="middle" font-size="16">🧪</text>
+                    <text x="242" y="46" text-anchor="middle" font-size="16">📋</text>
+                </svg>`,
+
+            aiZatoka: `
+                <svg viewBox="0 0 150 150" class="w-full h-full drop-shadow-xl">
+                    <defs>
+                        <linearGradient id="neonForest" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fb7185"/>
+                            <stop offset="100%" stop-color="#be123c"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="75" cy="75" r="66" fill="#4c0519" stroke="#fda4af" stroke-width="3"/>
+                    <!-- Korona drzewa-robota AI -->
+                    <path d="M35 128 L46 92 C24 80, 26 42, 54 34 C66 18, 98 22, 105 46 C122 56, 118 86, 96 92 L106 128 Z" fill="url(#neonForest)" stroke="#fff1f5" stroke-width="2.5"/>
+                    <!-- Ekranik AI na pniu/twarzy -->
+                    <rect x="42" y="48" width="66" height="32" rx="8" fill="#1e0510" stroke="#fde047" stroke-width="2.5"/>
+                    <!-- Oczy-fale dźwiękowe -->
+                    <text x="75" y="68" text-anchor="middle" font-size="11" font-weight="900" fill="#fda4af">AI 404 🎵</text>
+                    <!-- Słuchawki -->
+                    <path d="M35 64 C35 28, 115 28, 115 64" stroke="#fde047" stroke-width="4" fill="none"/>
+                    <rect x="28" y="54" width="11" height="22" rx="5" fill="#fde047"/>
+                    <rect x="111" y="54" width="11" height="22" rx="5" fill="#fde047"/>
+                    <!-- Mikrofon -->
+                    <text x="118" y="106" text-anchor="middle" font-size="24">🎤</text>
+                    <text x="75" y="112" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">SINUS CONCHA</text>
+                </svg>`,
+
+            krolowaEdyta: `
+                <svg viewBox="0 0 270 180" class="w-full h-full drop-shadow-xl">
+                    <defs>
+                        <linearGradient id="velvetBed" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#e11d48"/>
+                            <stop offset="100%" stop-color="#881337"/>
+                        </linearGradient>
+                        <linearGradient id="pinkQuilt" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#fb7185"/>
+                            <stop offset="50%" stop-color="#f43f5e"/>
+                            <stop offset="100%" stop-color="#ec4899"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="135" cy="160" rx="118" ry="13" fill="#9f1239" opacity="0.25"/>
+                    <!-- Królewskie łóżko w grocie -->
+                    <rect x="20" y="98" width="230" height="52" rx="14" fill="url(#velvetBed)" stroke="#fda4af" stroke-width="2.5"/>
+                    <!-- Aksamitny zagłówek -->
+                    <path d="M24 98 L24 40 Q68 15 112 40 L112 98 Z" fill="#9f1239" stroke="#fde047" stroke-width="2.5"/>
+                    <!-- Puszysta poduszka -->
+                    <ellipse cx="70" cy="86" rx="30" ry="16" fill="#fff1f5" stroke="#fda4af" stroke-width="2"/>
+                    <!-- Tajemnicza Królowa Edyta -->
+                    <circle cx="76" cy="64" r="21" fill="#ffebe0" stroke="#881337" stroke-width="1.8"/>
+                    <!-- Złota korona -->
+                    <path d="M56 46 L62 28 L71 40 L77 23 L84 40 L93 29 L95 46 Z" fill="#fde047" stroke="#b45309" stroke-width="1.8"/>
+                    <!-- Tajemnicze, wyniosłe spojrzenie -->
+                    <path d="M65 61 L73 63" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M80 63 L88 61" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="69" cy="65" r="2.3" fill="#4c0519"/>
+                    <circle cx="83" cy="65" r="2.3" fill="#4c0519"/>
+                    <path d="M70 74 Q77 72 84 75" stroke="#be123c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <!-- Różowa kołdra -->
+                    <path d="M82 88 Q162 62 244 96 L244 138 Q162 146 82 134 Z" fill="url(#pinkQuilt)" stroke="#fff1f5" stroke-width="2.5"/>
+                    <path d="M98 102 Q165 84 230 106" stroke="#ffe4ec" stroke-width="2.5" fill="none" stroke-dasharray="7 6" opacity="0.8"/>
+                    <!-- Lewitująca księga łaciny -->
+                    <rect x="158" y="38" width="52" height="34" rx="6" fill="#4c0519" stroke="#fde047" stroke-width="2" transform="rotate(-8 184 55)"/>
+                    <text x="184" y="59" text-anchor="middle" font-size="9" font-weight="800" fill="#fde047" transform="rotate(-8 184 55)">LATINA</text>
+                    <text x="128" y="36" font-size="11" font-weight="800" fill="#be123c" font-style="italic">foramen...?</text>
+                    <text x="218" y="68" font-size="11" font-weight="800" fill="#9f1239" font-style="italic">margo...?</text>
+                </svg>`
+        };
+
+        /* =========================================================
+           4. NATURALNY, SARKASTYCZNY SCENARIUSZ (ZERO CRINGE'U)
+           ========================================================= */
+        const STORY_NODES = {
+            intro_mak: {
+                stage: 0,
+                location: '🧾 Przystanek przed Kampusem — Polowanie w Maku',
+                speaker: 'Ola',
+                mood: 'skanuje stoliki wzrokiem jastrzębia',
+                art: () => `
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 anim-float">${SVGS.oliwia}</div>
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 anim-float" style="animation-delay:0.25s">${SVGS.ola}</div>
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 anim-float" style="animation-delay:0.5s">${SVGS.kuba}</div>
+                `,
+                text: 'Zanim w ogóle postawimy nogę na tym przeklętym kampusie, mamy jedną misję priorytetową: kawa z McDonalda za złotówkę z ankiety. Ktoś zostawił paragon przy okienku? Bo normalnej ceny za kawę przed Biosyfem to mój portfel nie udźwignie.',
+                sarcasm: 'Kuba: „Widzę jeden paragon pod tacą tamtego typa, tylko musimy poczekać, aż wstanie, żeby nie było przypału.”',
+                choices: [
+                    {
+                        label: '🧾 Wbijamy po paragon i klikamy ankietę na 5 gwiazdek! (+2 Kawy za 1 zł)',
+                        next: 'intro_mak_success',
+                        effect: () => {
+                            state.mcCoffees += 2;
+                            state.bonusDamage += 5;
+                            addItem('Kawa z Maka za 1 zł (z ankiety)');
+                            playSfx('receipt');
+                            updateHUD();
+                            showToast('☕ Ankieta odklikana! +2 Kawy za złotówkę & +5 do obrażeń!');
+                        }
+                    },
+                    {
+                        label: '🕵️‍♂️ Kuba: „Znalazłem jeszcze drugi koło kosza — bierzemy oba, nie ma wstydu”',
+                        next: 'intro_mak_success',
+                        effect: () => {
+                            state.mcCoffees += 3;
+                            state.bonusDamage += 6;
+                            addItem('Zapas Paragonów z Maka');
+                            playSfx('receipt');
+                            updateHUD();
+                            showToast('🧾 Szacunek! +3 Kawy za 1 zł! (Godność -10%, Budżet +100%)');
+                        }
+                    }
+                ]
+            },
+
+            intro_mak_success: {
+                stage: 0,
+                location: '🚨 Brama Koszmarnego Kampusu Edyty',
+                speaker: 'Wojowniczka Oliwia',
+                mood: 'trzyma kawę za ziko i marszczy brwi',
+                art: () => `
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 anim-float">${SVGS.pufers}</div>
+                    <div class="text-3xl sm:text-4xl text-rose-500 font-bold">💨 ➔ ❄️</div>
+                    <div class="w-24 h-24 sm:w-28 sm:h-28">${SVGS.oliwia}</div>
+                `,
+                text: 'Ledwo przeszliście przez bramę kampusu z kubkami za złotówkę, a tu od razu dramat. Z ulicy wbiegają małe, bezdomne pieski — urocze, ufne, kompletnie nieświadome, gdzie trafiły. Nagle otwierają się boczne drzwi z napisem „CHŁODNIA”, pieski zostają wciągnięte do środka i ślad po nich zanika.',
+                sarcasm: 'Oliwia: „Dobra, koniec żartów. Jeśli ktokolwiek tknie te pieski, to osobiście rozbiorę ten kampus na cegły. Idziemy.”',
+                choices: [
+                    {
+                        label: '🎀 „Ruszamy! Najpierw musimy przejść przez Komnatę Biosyfu...”',
+                        next: 'act1_intro'
+                    },
+                    {
+                        label: '🐶 „O, jeden mały się schował za ławką! Chodź tu, nazwiemy cię Pufers!”',
+                        next: 'act1_intro',
+                        effect: () => {
+                            state.puppiesSaved += 1;
+                            state.battle.partyMaxHp += 15;
+                            state.battle.partyHp += 15;
+                            playSfx('bark');
+                            updateHUD();
+                            showToast('🐶 Pufers dołącza do drużyny! (+15 Max HP)');
+                        }
+                    }
+                ]
+            },
+
+            act1_intro: {
+                stage: 1,
+                location: '🧪 Komnata Biosyfu — Strefa Obezwładniającej Nudy',
+                speaker: 'Sapała i jego przydupas (Bolek i Lolek)',
+                mood: 'emanują czystą, gęstą nudą',
+                art: () => `<div class="w-60 sm:w-72 anim-float">${SVGS.bolekLolek}</div>`,
+                text: 'Najgorsze pomieszczenie na całej uczelni: Komnata Biosyfu. Nikt tego nie lubi, czas płynie tu trzy razy wolniej, a w powietrzu wiszą rzucone na was czary. Zza biurka wyłaniają się Sapała i jego przydupas — znani szerzej jako Bolek i Lolek z Biosyfu — gotowi zanudzić was na śmierć i zatrzymać tu do wieczora.',
+                sarcasm: 'Ola (szeptem): „Gdyby nie ta kawa z Maka za złotówkę, już bym spała na stojąco. Rozwalmy ich szybko i spadamy stąd.”',
+                choices: [
+                    { label: '⚔️ Wbijamy w Bolka i Lolka! Nie damy się uśpić!', action: () => startBattle('bolekLolek') }
+                ]
+            },
+
+            act1_after: {
+                stage: 1,
+                location: '🧪 Komnata Biosyfu — Przeżyta!',
+                speaker: 'Kuba',
+                mood: 'wzdycha z ulgą, zamykając za sobą drzwi',
+                art: () => `
+                    <div class="w-24 h-24 anim-float">${SVGS.oliwia}</div>
+                    <div class="w-24 h-24 anim-float" style="animation-delay:0.25s">${SVGS.kuba}</div>
+                    <div class="w-24 h-24 anim-float" style="animation-delay:0.5s">${SVGS.pufers}</div>
+                `,
+                text: 'Udało się — Sapała i jego przydupas zostali spacyfikowani, klątwa Biosyfu opadła, a wy w końcu wyszliście na świeże powietrze. Przed wami dobrze znany skrót na zajęcia: gęsty las, przez który zawsze chodzicie, śmiejąc się, że to prawdziwy Las Zatok.',
+                sarcasm: 'Nagle spomiędzy drzew dobiega potężny bas i dziwnie znajomy refren... Ola: „Czekajcie... czy to jest TEN kawałek, który wygenerowało nam AI, jak poprosiliśmy o normalne notatki?!”',
+                choices: [
+                    { label: '🌲 Wchodzimy w Las Zatok (Sinus Concha)!', next: 'act2_intro' }
+                ]
+            },
+
+            act2_intro: {
+                stage: 2,
+                location: '🌲🎤 Las Zatok — Sinus Concha',
+                speaker: 'Zepsute AI z Lasu Zatok',
+                mood: 'wciąż nie wygenerowało notatek, za to leci na grubym bicie',
+                art: () => `<div class="w-36 h-36 sm:w-40 sm:h-40 anim-beat">${SVGS.aiZatoka}</div>`,
+                text: 'Zamiast zwykłych notatek, z krzaków wyskakuje materializacja waszej halucynacji AI! Cały las pulsuje neonowym różem, a między sosnami niesie się bezlitośnie chwytliwy refren: „ZATOKI, ZATOKI, ZATOKI CONCHA, ZATOKI!”. Droga do Spawnera Królowej Edyty jest zablokowana, dopóki nie wygracie z tym algorytmem na wersy.',
+                sarcasm: 'Kuba: „Prosiłem tylko o podsumowanie w trzech punktach, a dostałem banger na lato. Dobra, dawaj ten mikrofon.”',
+                choices: [
+                    { label: '🎤 Wchodzimy na bit i kończymy ten cyrk!', action: () => startRapBattle() }
+                ]
+            },
+
+            act2_after: {
+                stage: 2,
+                location: '🌲 Las Zatok — Algorytm Zgaszony',
+                speaker: 'Oliwia',
+                mood: 'oddaje mikrofon drzewu i nasłuchuje',
+                art: () => `
+                    <div class="w-24 h-24 anim-float">${SVGS.aiZatoka}</div>
+                    <div class="text-4xl">✨ ➔ ❄️</div>
+                    <div class="w-24 h-24 anim-float" style="animation-delay:0.3s">${SVGS.pufers}</div>
+                `,
+                text: 'Zepsute AI wreszcie się zawiesiło (wyświetlając komunikat „Przepraszam, oto poprawiona piosenka...”), a ścieżka przez las otworzyła się na oścież. Za ostatnim zakrętem majaczy już Spawner Królowej Edyty — i ta przeklęta Chłodnia. Pufers zaczyna nerwowo szczekać: kolejna grupa piesków właśnie wbiega z ulicy!',
+                sarcasm: 'Ola: „Mam jeszcze pół paczki Puffy w plecaku! Biegniemy pod chłodnię, zanim drzwi się za nimi zamkną!”',
+                choices: [
+                    { label: '🚨 BIEGNIEMY RATOWAĆ PIESKI POD CHŁODNIĄ!', action: () => openRescueAct() }
+                ]
+            },
+
+            act3_after: {
+                stage: 3,
+                location: '🚪 Wejście do Spawnera Królowej Edyty',
+                speaker: 'Wojowniczka Oliwia',
+                mood: 'zamyka bezpieczny kojec z pieskami',
+                art: () => `
+                    <div class="w-24 h-24 anim-float">${SVGS.oliwia}</div>
+                    <div class="w-24 h-24 anim-float" style="animation-delay:0.25s">${SVGS.ola}</div>
+                    <div class="w-24 h-24 anim-float" style="animation-delay:0.5s">${SVGS.pufers}</div>
+                `,
+                text: 'Pieski w bezpiecznej strefie zajadają chrupki Puffy, ale żeby odblokować chłodnię na dobre i wyzwolić cały kampus, musicie wejść do samego serca spawnera. Przed wami ciężkie aksamitne drzwi prowadzące do legendarnej Groty z Łóżkiem.',
+                sarcasm: 'Zza drzwi słychać tylko tajemniczy głos rzucający kolejne zdania po łacinie. Kuba: „Ostrzegam lojalnie — ja z tego nie rozumiem ani jednego słowa. Nawet spójników.”',
+                choices: [
+                    { label: '🛏️ Otwieramy drzwi do Groty Królowej Edyty', next: 'act4_intro' }
+                ]
+            },
+
+            act4_intro: {
+                stage: 4,
+                location: '🛏️ Spawner Królowej Edyty — Grota z Łóżkiem',
+                speaker: 'Królowa Edyta',
+                mood: 'absolutnie tajemnicza, leży na łóżku jak na tronie',
+                art: () => `<div class="w-64 sm:w-72 anim-float">${SVGS.krolowaEdyta}</div>`,
+                text: 'W samym środku groty stoi wielkie królewskie łóżko, a na nim spoczywa najbardziej tajemnicza postać całego kampusu — Królowa Edyta. Zanim zdążycie cokolwiek powiedzieć, unosi dłoń i zaczyna rzucać w was ciężkie zaklęcia po łacinie. Atmosfera gęstnieje, a wasz poziom zrozumienia spada natychmiast do zera.',
+                sarcasm: 'Ola: „Czy ona właśnie rzuciła na nas klątwę, czy zapytała, która godzina?” | Oliwia: „Nieważne! Pufers, szykuj ekipę — idziemy po wygraną!”',
+                choices: [
+                    { label: '💖 FINAŁOWE STARCIE Z KRÓLOWĄ EDYTĄ!', action: () => startBattle('edyta') }
+                ]
+            }
+        };
+
+        /* =========================================================
+           5. FUNKCJE INTERFEJSU I NAWIGACJI
+           ========================================================= */
+        function showScreen(screenId) {
+            const ids = ['screen-title', 'screen-story', 'screen-battle', 'screen-rap', 'screen-rescue', 'screen-victory'];
+            ids.forEach(id => document.getElementById(id).classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+
+            if (screenId !== 'screen-rap') stopRapBeat();
+            if (screenId !== 'screen-rescue') stopRescueLoop();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-puppies').textContent = state.puppiesSaved;
+            document.getElementById('hud-mccoffee').textContent = state.mcCoffees;
+            document.getElementById('pet-count-badge').textContent = state.petCount;
+
+            const steps = document.querySelectorAll('.map-step');
+            const stageLabels = [
+                'Mak & Brama Kampusu',
+                'Komnata Biosyfu',
+                'Las Zatok (Sinus Concha)',
+                'Alarm pod Chłodnią',
+                'Grota Królowej Edyty'
+            ];
+
+            steps.forEach((el, idx) => {
+                if (idx < state.stage) {
+                    el.className = 'map-step text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700';
+                } else if (idx === state.stage) {
+                    el.className = 'map-step text-[11px] font-bold px-3 py-1 rounded-full bg-gradient-to-r from-rose-600 to-pink-500 text-white shadow-sm';
+                } else {
+                    el.className = 'map-step text-[11px] font-semibold px-2.5 py-1 rounded-full text-rose-400';
+                }
+            });
+
+            document.getElementById('mobile-stage-badge').textContent = '🎀 Etap: ' + (stageLabels[state.stage] || 'Zwycięstwo!');
+        }
+
+        function addItem(name) {
+            if (!state.inventory.includes(name)) state.inventory.push(name);
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+        }
+
+        function openModal(emoji, title, body, buttons) {
+            document.getElementById('modal-emoji').textContent = emoji;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = body;
+            const wrap = document.getElementById('modal-buttons');
+            wrap.innerHTML = '';
+            buttons.forEach(b => {
+                const btn = document.createElement('button');
+                btn.className = b.primary
+                    ? 'btn-crimson px-5 py-2.5 rounded-xl text-sm font-bold'
+                    : 'btn-blush px-5 py-2.5 rounded-xl text-sm font-bold';
+                btn.textContent = b.label;
+                btn.onclick = () => {
+                    closeModal();
+                    if (b.onClick) b.onClick();
+                };
+                wrap.appendChild(btn);
+            });
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function toggleLoreBox() {
+            playSfx('click');
+            document.getElementById('lore-box').classList.toggle('hidden');
+        }
+
+        function openRestartModal() {
+            playSfx('click');
+            openModal(
+                '↻',
+                'Zaczynamy od nowa?',
+                'Wrócimy pod McDonalda szukać paragonów i przejdziemy cały kampus jeszcze raz.',
+                [
+                    { label: 'Zostaję tu', primary: false },
+                    { label: 'Tak, od początku', primary: true, onClick: resetGameFull }
+                ]
+            );
+        }
+
+        /* =========================================================
+           6. SILNIK FABULARNY
+           ========================================================= */
+        function startGame() {
+            initAudio();
+            playSfx('bark');
+            goToStory('intro_mak');
+        }
+
+        function goToStory(nodeId) {
+            const node = STORY_NODES[nodeId];
+            if (!node) return;
+            state.stage = node.stage;
+            updateHUD();
+            showScreen('screen-story');
+
+            document.getElementById('story-location').textContent = node.location;
+            document.getElementById('story-inventory-pill').textContent = '🎒 ' + state.inventory[state.inventory.length - 1];
+            document.getElementById('story-scene-art').innerHTML = node.art();
+            document.getElementById('story-speaker-badge').textContent = node.speaker;
+            document.getElementById('story-mood').textContent = node.mood ? `— ${node.mood}` : '';
+            document.getElementById('story-text').textContent = node.text;
+
+            const sarcasmEl = document.getElementById('story-sarcasm');
+            if (node.sarcasm) {
+                sarcasmEl.textContent = node.sarcasm;
+                sarcasmEl.classList.remove('hidden');
+            } else {
+                sarcasmEl.classList.add('hidden');
+            }
+
+            const choicesEl = document.getElementById('story-choices');
+            choicesEl.innerHTML = '';
+            node.choices.forEach((ch, idx) => {
+                const btn = document.createElement('button');
+                btn.className = idx === 0
+                    ? 'btn-crimson rounded-2xl px-5 py-3.5 text-sm font-bold text-left'
+                    : 'btn-blush rounded-2xl px-5 py-3.5 text-sm font-bold text-left';
+                btn.textContent = ch.label;
+                btn.onclick = () => {
+                    playSfx('click');
+                    if (ch.effect) ch.effect();
+                    if (ch.action) ch.action();
+                    else if (ch.next) goToStory(ch.next);
+                };
+                choicesEl.appendChild(btn);
+            });
+        }
+
+        /* =========================================================
+           7. SILNIK WALKI TUROWEJ RPG (BIOSYF & GROTA EDYTY)
+           ========================================================= */
+        const BOSS_DATA = {
+            bolekLolek: {
+                stage: 1,
+                badge: '🧪 Akt I • Komnata Biosyfu',
+                name: 'Sapała i jego przydupas (Bolek i Lolek)',
+                maxHp: 140,
+                svg: SVGS.bolekLolek,
+                specialLabel: 'Poziom Nudy w Sali',
+                specialVal: '999% 💤',
+                introQuote: '„Sapała: No to zaczynamy ten absolutnie fascynujący blok z Biosyfu... Przydupas: Tak jest, panie prowadzący, nikt stąd nie wyjdzie!”',
+                attacks: [
+                    { name: 'Monolog bez Końca', dmg: [13, 20], quote: '„Sapała: Jeszcze tylko 47 slajdów z czcionką rozmiar 8 i zrobimy przerwę...”' },
+                    { name: 'Przytakiwanie Przydupasa', dmg: [12, 18], quote: '„Lolek: Dokładnie tak! Świetna uwaga! Może jeszcze przedłużymy zajęcia o kwadrans?”' },
+                    { name: 'Klątwa Biosyfu', dmg: [15, 22], quote: '„Bolek i Lolek: Rzucamy czary z Komnaty Biosyfu — wasza chęć do życia spada!”' }
+                ],
+                ultTitle: 'ULTIMATE: Szarża Pufersa & Alarm Pożarowy!',
+                ultDesc: 'Pufers robi takie zamieszanie, że zajęcia zostają odwołane!',
+                onWin: () => {
+                    state.puppiesSaved += 1;
+                    updateHUD();
+                    playSfx('win');
+                    spawnConfetti(28);
+                    openModal(
+                        '🎀',
+                        'Biosyf Przetrwany!',
+                        'Sapała i jego przydupas musieli skapitulować, a zza biurka wybiegł jeszcze jeden przestraszony szczeniak (+1 uratowany piesek). Czas wiać w stronę Lasu Zatok!',
+                        [{ label: '🌲 Wychodzimy z budynku', primary: true, onClick: () => goToStory('act1_after') }]
+                    );
+                }
+            },
+
+            edyta: {
+                stage: 4,
+                badge: '🛏️ Akt IV • Finał w Grocie z Łóżkiem',
+                name: 'Tajemnicza Królowa Edyta',
+                maxHp: 215,
+                svg: SVGS.krolowaEdyta,
+                specialLabel: 'Zrozumienie Łaciny',
+                specialVal: '0% 🤯',
+                introQuote: '„Margo supraorbitalis, processus coronoideus... Nikt nie zakłóci mojego spokoju w grocie z łóżkiem.”',
+                attacks: [
+                    {
+                        name: 'Niezrozumiały Czar po Łacinie',
+                        dmg: [18, 25],
+                        latinDrop: 28,
+                        quote: '„Cavum nasi et concha nasalis ventralis!” — (Kuba: „Brzmi poważnie, ale równie dobrze mogła zamówić pizzę.”)'
+                    },
+                    {
+                        name: 'Spojrzenie Tajemniczej Królowej',
+                        dmg: [16, 23],
+                        latinDrop: 24,
+                        quote: '„Foramen magnum sine dubio...” — (Ola: „Okej, straciłam wątek w trzeciej sylabie.”)'
+                    },
+                    {
+                        name: 'Fala Łaciny z Poduszki',
+                        dmg: [19, 26],
+                        latinDrop: 34,
+                        quote: '„Sinus paranasales in aeternum!” — (Oliwia: „Nic nie kumam, ale i tak oddajesz pieski!”)'
+                    }
+                ],
+                ultTitle: 'ULTIMATE: ARMIA PIESKÓW I PUFERSA! 🐾',
+                ultDesc: 'Wszystkie uratowane pieski wpadają na łóżko Edyty!',
+                onWin: () => {
+                    playSfx('win');
+                    spawnConfetti(65);
+                    showVictoryScreen();
+                }
+            }
+        };
+
+        function startBattle(bossId) {
+            const cfg = BOSS_DATA[bossId];
+            state.stage = cfg.stage;
+            state.battle.active = true;
+            state.battle.bossId = bossId;
+            state.battle.turnLocked = false;
+            state.battle.partyHp = state.battle.partyMaxHp;
+            state.battle.ultCharge = bossId === 'edyta' ? 35 : 20;
+            state.battle.bossHp = cfg.maxHp;
+            state.battle.bossMaxHp = cfg.maxHp;
+            state.battle.bossShield = 0;
+            state.battle.bossMaxShield = 0;
+            state.battle.shieldTriggered = false;
+            state.battle.stunned = false;
+            if (bossId === 'edyta') state.latinComprehension = 0;
+
+            updateHUD();
+            showScreen('screen-battle');
+
+            document.getElementById('battle-act-badge').textContent = cfg.badge;
+            document.getElementById('battle-boss-name').textContent = cfg.name;
+            document.getElementById('boss-svg').innerHTML = cfg.svg;
+            document.getElementById('boss-speech').textContent = cfg.introQuote;
+            document.getElementById('battle-special-label').textContent = cfg.specialLabel;
+            document.getElementById('battle-special-value').textContent = cfg.specialVal;
+
+            document.getElementById('act-ult-title').textContent = cfg.ultTitle;
+            document.getElementById('act-ult-desc').textContent = cfg.ultDesc;
+
+            if (bossId === 'edyta') {
+                document.getElementById('act-kuba-title').textContent = 'Kuba: Udawaj, że Rozumiesz';
+                document.getElementById('act-kuba-desc').textContent = 'Kiwa z powagą głową (szansa na ogłuszenie + Zryw!)';
+            } else {
+                document.getElementById('act-kuba-title').textContent = 'Kuba: „A możemy wyjść wcześniej?”';
+                document.getElementById('act-kuba-desc').textContent = 'Zbija Bolka i Lolka z tropu + ładuje Zryw!';
+            }
+
+            setBattleLog(`⚔️ Zaczyna się starcie: <strong>${cfg.name}</strong>. Wybierz ruch ekipy.`);
+            refreshBattleUI();
+        }
+
+        function refreshBattleUI() {
+            const b = state.battle;
+            document.getElementById('boss-hp-bar').style.width = Math.max(0, (b.bossHp / b.bossMaxHp) * 100) + '%';
+            document.getElementById('boss-hp-text').textContent = `${Math.max(0, b.bossHp)} / ${b.bossMaxHp}`;
+
+            const shWrap = document.getElementById('boss-shield-wrap');
+            if (b.bossShield > 0) {
+                shWrap.classList.remove('hidden');
+                document.getElementById('boss-shield-bar').style.width = Math.max(0, (b.bossShield / b.bossMaxShield) * 100) + '%';
+                document.getElementById('boss-shield-text').textContent = `${b.bossShield} HP`;
+            } else {
+                shWrap.classList.add('hidden');
+            }
+
+            document.getElementById('party-hp-bar').style.width = Math.max(0, (b.partyHp / b.partyMaxHp) * 100) + '%';
+            document.getElementById('party-hp-text').textContent = `${Math.max(0, b.partyHp)} / ${b.partyMaxHp}`;
+
+            const ultPct = Math.min(100, b.ultCharge);
+            document.getElementById('party-ult-bar').style.width = ultPct + '%';
+            document.getElementById('party-ult-text').textContent = ultPct + '%';
+
+            ['act-oliwia', 'act-ola', 'act-kuba'].forEach(id => {
+                document.getElementById(id).disabled = b.turnLocked;
+            });
+            document.getElementById('act-ult').disabled = b.turnLocked || ultPct < 100;
+
+            if (b.bossId === 'edyta') {
+                document.getElementById('battle-special-value').textContent = `${state.latinComprehension}% 🤯`;
+            }
+        }
+
+        function setBattleLog(html) {
+            document.getElementById('battle-log').innerHTML = html;
+        }
+
+        function spawnDmgFloat(text, color = '#e11d48') {
+            const wrap = document.getElementById('boss-sprite-wrap');
+            const el = document.createElement('div');
+            el.className = 'dmg-float text-xl sm:text-2xl';
+            el.style.color = color;
+            el.textContent = text;
+            wrap.appendChild(el);
+            setTimeout(() => el.remove(), 1250);
+        }
+
+        function damageBoss(amount, label, color) {
+            const b = state.battle;
+            let rem = amount;
+            if (b.bossShield > 0) {
+                const abs = Math.min(b.bossShield, rem);
+                b.bossShield -= abs;
+                rem -= abs;
+                if (b.bossShield === 0) showToast('🛏️ Różowa kołdra Królowej Edyty została pokonana!');
+            }
+            if (rem > 0) b.bossHp = Math.max(0, b.bossHp - rem);
+
+            const svg = document.getElementById('boss-svg');
+            svg.classList.remove('anim-shake');
+            void svg.offsetWidth;
+            svg.classList.add('anim-shake');
+            spawnDmgFloat(label || `-${amount}`, color);
+        }
+
+        function playerBattleAction(who) {
+            const b = state.battle;
+            if (!b.active || b.turnLocked) return;
+            b.turnLocked = true;
+
+            const cfg = BOSS_DATA[b.bossId];
+            let log = '';
+
+            if (who === 'oliwia') {
+                const crit = Math.random() < 0.34;
+                const dmg = Math.floor((24 + Math.random() * 11 + state.bonusDamage) * (crit ? 1.55 : 1));
+                playSfx('hit');
+                damageBoss(dmg, crit ? `💥 KRYT -${dmg}!` : `🎀 -${dmg}`, crit ? '#db2777' : '#e11d48');
+                b.ultCharge = Math.min(100, b.ultCharge + 24);
+                log = crit
+                    ? `💖 <strong>Oliwia</strong> wchodzi na pełnej z krytycznym ciosem za <strong>${dmg}</strong>! Zero litości, kiedy chodzi o pieski.`
+                    : `🎀 <strong>Oliwia</strong> wyprowadza pewny cios różowym stetoskopem za <strong>${dmg}</strong> obrażeń!`;
+            } else if (who === 'ola') {
+                const coffeeBonus = state.mcCoffees > 0 ? 10 : 0;
+                const heal = Math.floor(25 + Math.random() * 10 + coffeeBonus);
+                const dmg = Math.floor(14 + Math.random() * 8 + state.bonusDamage);
+                playSfx('heal');
+                b.partyHp = Math.min(b.partyMaxHp, b.partyHp + heal);
+                damageBoss(dmg, `☕ -${dmg} | +${heal} HP`, '#be185d');
+                b.ultCharge = Math.min(100, b.ultCharge + 22);
+                log = `☕ <strong>Ola</strong> stawia ekipie kawę z Maka za złotówkę z ankiety (<strong>+${heal} HP</strong>) i dokłada przeciwnikowi za <strong>${dmg}</strong>!`;
+            } else if (who === 'kuba') {
+                const dmg = Math.floor(15 + Math.random() * 9);
+                const stunned = Math.random() < 0.48;
+                playSfx('hit');
+                damageBoss(dmg, stunned ? `😵 ZBITY Z TROPU! -${dmg}` : `🧾 -${dmg}`, '#9f1239');
+                b.ultCharge = Math.min(100, b.ultCharge + 36);
+                if (stunned) b.stunned = true;
+
+                if (b.bossId === 'edyta') {
+                    log = stunned
+                        ? `😵 <strong>Kuba</strong> kiwa tak przekonująco głową na łacinę Edyty, że Królowa sama się zawiesza i traci turę! (<strong>-${dmg}</strong>, +36% Zrywu)`
+                        : `😵 <strong>Kuba</strong> odpowiada pewnym głosem: <em>„Tak, absolutnie, zgadzam się w stu procentach”</em> — czysta bezczelność zadaje <strong>${dmg}</strong> obrażeń!`;
+                } else {
+                    log = stunned
+                        ? `🧾 <strong>Kuba</strong> pyta Sapałę, czy w sumie to jest w ogóle obowiązkowe — Bolek i Lolek łapią zwiechę i tracą turę! (<strong>-${dmg}</strong>)`
+                        : `🧾 <strong>Kuba</strong> rzuca zgniecionym paragonem z Maka i wybija ich z rytmu za <strong>${dmg}</strong> obrażeń (+36% Zrywu)!`;
+                }
+            } else if (who === 'ult') {
+                playSfx('ult');
+                b.ultCharge = 0;
+                const dmg = 60 + state.puppiesSaved * 3 + state.bonusDamage;
+                b.bossShield = 0;
+                damageBoss(dmg, `🐾 ZRYW PUFERSA -${dmg}!`, '#e11d48');
+                spawnConfetti(20);
+                log = b.bossId === 'edyta'
+                    ? `🐶💖 <strong>ARMIA PIESKÓW I PUFERSA!</strong> Cała wataha uratowanych psisk wskakuje na łóżko Królowej Edyty, ściąga kołdrę i zadaje <strong>${dmg}</strong> obrażeń!`
+                    : `🐶✨ <strong>SZARŻA PUFERSA!</strong> Pufers wbiega do sali Biosyfu, przewraca stos kartek i robi taki chaos, że Bolek i Lolek obrywają za <strong>${dmg}</strong>!`;
+            }
+
+            setBattleLog(log);
+            refreshBattleUI();
+
+            // Edyta włącza Tarczę z Kołdry przy <= 55% HP
+            if (b.bossId === 'edyta' && !b.shieldTriggered && b.bossHp > 0 && b.bossHp <= b.bossMaxHp * 0.55) {
+                b.shieldTriggered = true;
+                b.bossShield = 48;
+                b.bossMaxShield = 48;
+                document.getElementById('boss-speech').textContent = '„Wystarczy. Naciągam Różową Kołdrę Tajemnicy. Mówię dalej po łacinie spod spodu!”';
+                showToast('🛏️ Królowa Edyta schowała się pod Różową Kołdrą!');
+                refreshBattleUI();
+            }
+
+            if (b.bossHp <= 0) {
+                b.active = false;
+                setTimeout(() => cfg.onWin(), 820);
+                return;
+            }
+
+            setTimeout(enemyBattleTurn, 1020);
+        }
+
+        function enemyBattleTurn() {
+            const b = state.battle;
+            if (!b.active) return;
+            const cfg = BOSS_DATA[b.bossId];
+
+            if (b.stunned) {
+                b.stunned = false;
+                document.getElementById('boss-speech').textContent = b.bossId === 'edyta'
+                    ? '„Chwila... czy ten chłopak naprawdę udaje, że zrozumiał cokolwiek z tej łaciny?!”'
+                    : '„Sapała: Jak to czy możemy wyjść wcześniej?! Przydupasie, podaj mi wody!”';
+                setBattleLog('✨ Przeciwnik stracił wątek i oddaje turę! Wasz ruch!');
+                b.turnLocked = false;
+                refreshBattleUI();
+                return;
+            }
+
+            const atk = cfg.attacks[Math.floor(Math.random() * cfg.attacks.length)];
+            const dmg = Math.floor(atk.dmg[0] + Math.random() * (atk.dmg[1] - atk.dmg[0]));
+
+            b.partyHp = Math.max(0, b.partyHp - dmg);
+            document.getElementById('boss-speech').textContent = atk.quote;
+
+            if (b.bossId === 'edyta' && atk.latinDrop) {
+                state.latinComprehension -= atk.latinDrop;
+                playSfx('latin');
+            } else {
+                playSfx('hit');
+            }
+
+            const arena = document.getElementById('battle-arena');
+            arena.classList.remove('anim-shake');
+            void arena.offsetWidth;
+            arena.classList.add('anim-shake');
+
+            setBattleLog(`💥 <strong>${cfg.name}</strong> używa: <strong>${atk.name}</strong>! Ekipa traci <strong>${dmg} HP</strong>.`);
+
+            if (b.partyHp <= 0) {
+                b.turnLocked = true;
+                refreshBattleUI();
+                setTimeout(() => {
+                    openModal(
+                        '🧾',
+                        'Awaryjny Paragon z Maka!',
+                        'Chęć do życia ekipy spadła do zera... ale Ola wygrzebała z dna kieszeni zapasowy paragon z McDonalda! Szybka ankieta, kawa za złotówkę i wracacie na pełnym HP!',
+                        [{
+                            label: '☕ Wracamy do walki!',
+                            primary: true,
+                            onClick: () => {
+                                state.mcCoffees += 1;
+                                updateHUD();
+                                b.partyHp = b.partyMaxHp;
+                                b.ultCharge = Math.min(100, b.ultCharge + 40);
+                                b.turnLocked = false;
+                                playSfx('heal');
+                                refreshBattleUI();
+                                setBattleLog('☕ Awaryjna kawa za 1 zł uratowała sytuację! HP na 100%, jedziemy dalej!');
+                            }
+                        }]
+                    );
+                }, 480);
+                return;
+            }
+
+            b.turnLocked = false;
+            refreshBattleUI();
+        }
+
+        /* =========================================================
+           8. AKT II — RAP BATTLE W LESIE ZATOK (HALUCYNACJA AI)
+           ========================================================= */
+        const RAP_ROUNDS = [
+            {
+                heroPrompt: '🎙️ Oliwia przejmuje mikrofon! Jak odpowiadasz zepsutemu AI?',
+                mcVerse: '„Zatoki, zatoki, zatoki concha, zatoki! Chcieliście notatki, dostaliście złote zwrotki!”',
+                options: [
+                    {
+                        text: '🔥 „Zamiast normalnych notatek robisz mi koncert w lesie — daj spokój z tym bitem, bo zaraz cię tu roznesę!”',
+                        fire: true,
+                        reaction: '🌲🔊 Las Zatok aż zahuczał! Nawet algorytm kiwnął głową z szacunkiem. (+30% Flow)'
+                    },
+                    {
+                        text: '💅 „Zatoki, zatoki, ale to ja tu rządzę — ratuję małe pieski, kiedy ty gubisz łącze!”',
+                        fire: true,
+                        reaction: '🌲🔥 MOCNE! Połączenie z serwerem AI właśnie zaczęło lagować! (+30% Flow)'
+                    },
+                    {
+                        text: '😐 „Prosiłam tylko o krótkie podsumowanie w punktach, a nie płytę roku...”',
+                        fire: false,
+                        reaction: '🌲🤖 AI: „Oczywiście! Oto poprawiona wersja: zatoki, zatoki, zatoki!” — Kuba śmieje się w głos, ale jakoś przeszło. (+15% Flow)'
+                    }
+                ]
+            },
+            {
+                heroPrompt: '🎙️ Teraz wchodzi Ola! Wybierz linijkę:',
+                mcVerse: '„Idziecie przez mój las, tu rządzi Sinus Concha! Zamiast się uczyć, patrzycie gdzie stoi czapka!”',
+                options: [
+                    {
+                        text: '☕ „Kawa z Maka za złotówkę, paragon wyłowiony — mój budżet jest na styk, ale twój bit spalony!”',
+                        fire: true,
+                        reaction: '🌲🔥 OLA POZAMIATAŁA! Sosny w Lesie Zatok robią falę! (+30% Flow)'
+                    },
+                    {
+                        text: '🧾 „Klikam ankietę w sekundę, mam kofeinę w ręce — twój cały Sinus Concha brzmi jak zepsute dźwięki!”',
+                        fire: true,
+                        reaction: '🌲🔊 TŁUSTY WERS! AI zaczyna dymić z procesora! (+30% Flow)'
+                    },
+                    {
+                        text: '😅 „Ej, ale ten refren ‚zatoki, zatoki’ w sumie trochę wpada w ucho...”',
+                        fire: false,
+                        reaction: '🌲😬 Oliwia rzuca ci zabójcze spojrzenie, ale przynajmniej AI dało się zagadać! (+15% Flow)'
+                    }
+                ]
+            },
+            {
+                heroPrompt: '🎙️ Finałowa zwrotka! Paladyn Kuba wchodzi na mikrofon:',
+                mcVerse: '„Zatoki, zatoki, zatoki concha, zatoki! Za chwilę grota Edyty, tam nie przejdą tłumoki!”',
+                options: [
+                    {
+                        text: '🐶 „Nie ogarniam tej łaciny, nie wiem po co ten las — ale za Pufersa i pieski wyłączam cię w mig, raz-dwa!”',
+                        fire: true,
+                        reaction: '🌲🏆 KUBA ZAMKNĄŁ SYSTEM! AI wywaliło błąd krytyczny i otwiera drogę dalej! (+35% Flow)'
+                    },
+                    {
+                        text: '😎 „Przeżyliśmy Sapałę, przeżyjemy i ciebie — kończ już te zatoki, bo pieski czekają w potrzebie!”',
+                        fire: true,
+                        reaction: '🌲🔥 MIC DROP! Las Zatok oficjalnie zdobyty! (+35% Flow)'
+                    },
+                    {
+                        text: '🤷‍♂️ „Zatoki, zatoki... dobra, wyłącz ktoś ten głośnik, bo mamy autobus.”',
+                        fire: false,
+                        reaction: '🌲😂 AI zgłupiało do reszty i po prostu się wyłączyło. Też działa! (+20% Flow)'
+                    }
+                ]
+            }
+        ];
+
+        function startRapBattle() {
+            state.stage = 2;
+            state.rapRound = 0;
+            state.rapFlow = 20;
+            updateHUD();
+            showScreen('screen-rap');
+            document.getElementById('rap-mc-svg').innerHTML = SVGS.aiZatoka;
+            startRapBeat();
+            renderRapRound();
+        }
+
+        function renderRapRound() {
+            const r = RAP_ROUNDS[state.rapRound];
+            document.getElementById('rap-round-num').textContent = state.rapRound + 1;
+            document.getElementById('rap-verse').textContent = r.mcVerse;
+            document.getElementById('rap-prompt-hero').textContent = r.heroPrompt;
+            document.getElementById('rap-hype-bar').style.width = Math.min(100, state.rapFlow) + '%';
+            document.getElementById('rap-feedback').classList.add('hidden');
+
+            const wrap = document.getElementById('rap-choices');
+            wrap.innerHTML = '';
+            r.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-blush rounded-2xl px-4 py-3.5 text-left text-sm font-semibold text-rose-950';
+                btn.textContent = opt.text;
+                btn.onclick = () => handleRapChoice(opt);
+                wrap.appendChild(btn);
+            });
+        }
+
+        function handleRapChoice(opt) {
+            document.querySelectorAll('#rap-choices button').forEach(b => b.disabled = true);
+
+            if (opt.fire) {
+                playSfx('ult');
+                state.rapFlow = Math.min(100, state.rapFlow + 30);
+                spawnConfetti(10);
+            } else {
+                playSfx('click');
+                state.rapFlow = Math.min(100, state.rapFlow + 15);
+            }
+            document.getElementById('rap-hype-bar').style.width = state.rapFlow + '%';
+
+            const fb = document.getElementById('rap-feedback');
+            fb.textContent = opt.reaction;
+            fb.classList.remove('hidden');
+
+            setTimeout(() => {
+                state.rapRound++;
+                if (state.rapRound < RAP_ROUNDS.length) {
+                    renderRapRound();
+                } else {
+                    stopRapBeat();
+                    addItem('Paczka Chrupek Puffy (+4 DMG)');
+                    state.bonusDamage += 4;
+                    updateHUD();
+                    playSfx('win');
+                    goToStory('act2_after');
+                }
+            }, 1750);
+        }
+
+        /* =========================================================
+           9. AKT III — MINI-GRA POD CHŁODNIĄ (RATOWANIE PIESKÓW)
+           ========================================================= */
+        let rescueAnimId = null;
+        let rescueRunning = false;
+        let rescueEntities = [];
+        let rescueEffects = [];
+        let rescueSavedThisAct = 0;
+        let rescueLostThisAct = 0;
+        let rescueLastSpawn = 0;
+        const RESCUE_GOAL = 10;
+
+        function openRescueAct() {
+            state.stage = 3;
+            updateHUD();
+            showScreen('screen-rescue');
+            rescueSavedThisAct = 0;
+            rescueLostThisAct = 0;
+            document.getElementById('rescue-saved-count').textContent = '0';
+            document.getElementById('rescue-lost-count').textContent = '0';
+            document.getElementById('rescue-overlay').classList.remove('hidden');
+            document.getElementById('rescue-status-msg').textContent = '🐾 Pufers gotowy — kliknij START, żeby zatrzymać pieski!';
+            resizeRescueCanvas();
+            drawRescueBg();
+        }
+
+        function resizeRescueCanvas() {
+            const wrap = document.getElementById('rescue-canvas-wrap');
+            const canvas = document.getElementById('rescue-canvas');
+            if (!wrap || !canvas) return;
+            const rect = wrap.getBoundingClientRect();
+            canvas.width = Math.max(300, Math.floor(rect.width));
+            canvas.height = Math.max(250, Math.floor(rect.height));
+        }
+
+        function startRescueMinigame() {
+            initAudio();
+            playSfx('bark');
+            document.getElementById('rescue-overlay').classList.add('hidden');
+            resizeRescueCanvas();
+
+            rescueEntities = [];
+            rescueEffects = [];
+            rescueSavedThisAct = 0;
+            rescueLostThisAct = 0;
+            rescueRunning = true;
+            rescueLastSpawn = performance.now();
+            document.getElementById('rescue-status-msg').textContent = '💖 Klikaj/tapaj na biegnące pieski, żeby rzucić im chrupki Puffy!';
+
+            spawnRescueEntity('puppy');
+            setTimeout(() => { if (rescueRunning) spawnRescueEntity('puppy'); }, 520);
+
+            rescueAnimId = requestAnimationFrame(rescueLoop);
+        }
+
+        function stopRescueLoop() {
+            rescueRunning = false;
+            if (rescueAnimId) {
+                cancelAnimationFrame(rescueAnimId);
+                rescueAnimId = null;
+            }
+        }
+
+        function spawnRescueEntity(forceType) {
+            const canvas = document.getElementById('rescue-canvas');
+            const isCloud = forceType ? forceType === 'cloud' : Math.random() < 0.24;
+            const furColors = ['#f6d1b3', '#e5b899', '#d4a373', '#ffcdb2', '#e9c46a', '#f2cc8f'];
+            const dogNames = ['Pufers Jr', 'Kluska', 'Bąbel', 'Karmel', 'Rózia', 'Kropek', 'Biszkopt', 'Misiu', 'Łatka', 'Groszek'];
+
+            rescueEntities.push({
+                type: isCloud ? 'cloud' : 'puppy',
+                x: -28,
+                y: 54 + Math.random() * (canvas.height - 108),
+                vx: isCloud ? (1.2 + Math.random() * 0.85) : (1.35 + Math.random() * 1.15),
+                radius: isCloud ? 22 : 28,
+                saved: false,
+                color: furColors[Math.floor(Math.random() * furColors.length)],
+                name: dogNames[Math.floor(Math.random() * dogNames.length)],
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        function drawRescueBg() {
+            const canvas = document.getElementById('rescue-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Gradient: ciepły różowy chodnik przechodzący w lodowatą mgłę chłodni
+            const grad = ctx.createLinearGradient(0, 0, w, 0);
+            grad.addColorStop(0, '#fff1f5');
+            grad.addColorStop(0.65, '#ffe4ec');
+            grad.addColorStop(0.84, '#e0f2fe');
+            grad.addColorStop(1, '#7dd3fc');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Bezpieczny kojec po lewej
+            ctx.fillStyle = 'rgba(225, 29, 72, 0.08)';
+            ctx.fillRect(0, 0, 58, h);
+            ctx.strokeStyle = 'rgba(225, 29, 72, 0.38)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 6]);
+            ctx.beginPath();
+            ctx.moveTo(58, 0);
+            ctx.lineTo(58, h);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#9f1239';
+            ctx.font = '700 10px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('BEZPIECZNY', 29, 20);
+            ctx.fillText('KOJEC 💖', 29, 34);
+
+            // Mroźne drzwi Chłodni po prawej
+            const fx = w - 70;
+            ctx.fillStyle = '#0369a1';
+            ctx.fillRect(fx, 0, 70, h);
+            ctx.fillStyle = '#bae6fd';
+            ctx.fillRect(fx + 6, 12, 58, h - 24);
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(fx + 6, 12, 58, h - 24);
+            ctx.fillStyle = '#0369a1';
+            ctx.fillRect(fx + 12, h / 2 - 14, 7, 28);
+
+            ctx.fillStyle = '#0c4a6e';
+            ctx.font = '800 11px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('❄️', fx + 35, h / 2 - 20);
+            ctx.fillText('CHŁODNIA', fx + 35, h / 2 + 2);
+            ctx.fillText('EDYTY', fx + 35, h / 2 + 16);
+        }
+
+        function drawPuppyCanvas(ctx, e, t) {
+            const bob = Math.sin(t * 0.012 + e.phase) * 4;
+            ctx.save();
+            ctx.translate(e.x, e.y + bob);
+            if (e.saved) ctx.scale(-1, 1);
+
+            // Ciałko
+            ctx.fillStyle = e.color;
+            ctx.strokeStyle = '#7c4730';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(-4, 6, 16, 11, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Ogonek
+            ctx.beginPath();
+            ctx.moveTo(-18, 2);
+            ctx.lineTo(-26, -6 + Math.sin(t * 0.03) * 5);
+            ctx.strokeStyle = '#7c4730';
+            ctx.lineWidth = 3.2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Łapki
+            ctx.fillStyle = e.color;
+            ctx.fillRect(-13, 13, 5, 7);
+            ctx.fillRect(2, 13, 5, 7);
+
+            // Głowa
+            ctx.beginPath();
+            ctx.arc(10, -2, 13, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#7c4730';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Uszko
+            ctx.fillStyle = '#b57050';
+            ctx.beginPath();
+            ctx.ellipse(4, -2, 5, 9, 0.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Oczko i nosek
+            ctx.fillStyle = '#2b1710';
+            ctx.beginPath();
+            ctx.arc(15, -4, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(22, -1, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Różowa obróżka
+            ctx.strokeStyle = '#e11d48';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(2, 6);
+            ctx.lineTo(12, 8);
+            ctx.stroke();
+
+            if (e.saved) {
+                ctx.scale(-1, 1);
+                ctx.font = '14px sans-serif';
+                ctx.fillText('💖', 0, -18);
+            }
+
+            ctx.restore();
+        }
+
+        function drawBiosyfCloud(ctx, e, t) {
+            const pulse = 1 + Math.sin(t * 0.01 + e.phase) * 0.07;
+            ctx.save();
+            ctx.translate(e.x, e.y);
+            ctx.scale(pulse, pulse);
+            ctx.fillStyle = '#9ca3af';
+            ctx.strokeStyle = '#4b5563';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(-8, 2, 12, 0, Math.PI * 2);
+            ctx.arc(8, 2, 12, 0, Math.PI * 2);
+            ctx.arc(0, -6, 13, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#fff';
+            ctx.font = '800 9px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('BIOSYF', 0, 4);
+            ctx.restore();
+        }
+
+        function rescueLoop(timestamp) {
+            if (!rescueRunning) return;
+            const canvas = document.getElementById('rescue-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+
+            if (timestamp - rescueLastSpawn > 900) {
+                spawnRescueEntity();
+                rescueLastSpawn = timestamp;
+            }
+
+            drawRescueBg();
+            const freezerLine = w - 72;
+
+            for (let i = rescueEntities.length - 1; i >= 0; i--) {
+                const e = rescueEntities[i];
+                e.x += e.vx;
+
+                if (e.type === 'puppy') drawPuppyCanvas(ctx, e, timestamp);
+                else drawBiosyfCloud(ctx, e, timestamp);
+
+                if (e.saved && e.x < -32) {
+                    rescueEntities.splice(i, 1);
+                    continue;
+                }
+
+                if (!e.saved && e.x > freezerLine) {
+                    if (e.type === 'puppy') {
+                        rescueLostThisAct++;
+                        state.puppiesLostToFreezer++;
+                        document.getElementById('rescue-lost-count').textContent = rescueLostThisAct;
+                        playSfx('freeze');
+                        rescueEffects.push({ x: freezerLine - 18, y: e.y, text: '❄️ Wciągnięty!', life: 45, color: '#0369a1' });
+                        document.getElementById('rescue-status-msg').textContent = `😱 ${e.name} wpadł do chłodni! Uwolnimy go po pokonaniu Edyty!`;
+                    }
+                    rescueEntities.splice(i, 1);
+                }
+            }
+
+            for (let i = rescueEffects.length - 1; i >= 0; i--) {
+                const fx = rescueEffects[i];
+                fx.y -= 1.1;
+                fx.life--;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, fx.life / 45);
+                ctx.font = '800 13px Plus Jakarta Sans, sans-serif';
+                ctx.fillStyle = fx.color;
+                ctx.textAlign = 'center';
+                ctx.fillText(fx.text, fx.x, fx.y);
+                ctx.restore();
+                if (fx.life <= 0) rescueEffects.splice(i, 1);
+            }
+
+            if (rescueSavedThisAct >= RESCUE_GOAL) {
+                finishRescueAct();
+                return;
+            }
+
+            rescueAnimId = requestAnimationFrame(rescueLoop);
+        }
+
+        function handleRescuePointer(evt) {
+            if (!rescueRunning) return;
+            const canvas = document.getElementById('rescue-canvas');
+            const rect = canvas.getBoundingClientRect();
+            const px = (evt.clientX - rect.left) * (canvas.width / rect.width);
+            const py = (evt.clientY - rect.top) * (canvas.height / rect.height);
+
+            for (let i = rescueEntities.length - 1; i >= 0; i--) {
+                const e = rescueEntities[i];
+                if (e.saved) continue;
+                if (Math.hypot(px - e.x, py - e.y) <= e.radius + 18) {
+                    if (e.type === 'puppy') {
+                        e.saved = true;
+                        e.vx = -4.4;
+                        rescueSavedThisAct++;
+                        state.puppiesSaved++;
+                        document.getElementById('rescue-saved-count').textContent = rescueSavedThisAct;
+                        updateHUD();
+                        playSfx('bark');
+                        rescueEffects.push({ x: e.x, y: e.y - 16, text: `💖 ${e.name} bezpieczny!`, life: 45, color: '#e11d48' });
+                        document.getElementById('rescue-status-msg').textContent = `🐶 ${e.name} złapał chrupkę Puffy i pędzi prosto do Oliwii!`;
+                    } else {
+                        playSfx('hit');
+                        rescueEntities.splice(i, 1);
+                        rescueEffects.push({ x: e.x, y: e.y - 12, text: '💤 Fuj, Biosyf!', life: 40, color: '#4b5563' });
+                        document.getElementById('rescue-status-msg').textContent = '💤 Kliknięto chmurę Biosyfu — szybkie ziewnięcie i działamy dalej!';
+                    }
+                    break;
+                }
+            }
+        }
+
+        function finishRescueAct() {
+            stopRescueLoop();
+            playSfx('win');
+            spawnConfetti(32);
+            const note = rescueLostThisAct > 0
+                ? `(${rescueLostThisAct} piesków utknęło za drzwiami — musimy pokonać Królową Edytę, żeby otworzyć chłodnię!)`
+                : 'Idealny wynik — żaden piesek nie trafił do chłodni!';
+
+            openModal(
+                '🐾💖',
+                'Pieski Uratowane!',
+                `Zatrzymaliście ${rescueSavedThisAct} piesków z ulicy! ${note} Pora wejść do Spawnera Królowej Edyty.`,
+                [{ label: '🛏️ Idziemy do Groty Edyty', primary: true, onClick: () => goToStory('act3_after') }]
+            );
+        }
+
+        /* =========================================================
+           10. ZWYCIĘSTWO, TEASER JKN I PIESEK PUFERS
+           ========================================================= */
+        function showVictoryScreen() {
+            state.puppiesSaved += state.puppiesLostToFreezer;
+            state.puppiesLostToFreezer = 0;
+            updateHUD();
+            showScreen('screen-victory');
+
+            document.getElementById('stat-puppies').textContent = state.puppiesSaved;
+            document.getElementById('stat-coffees').textContent = state.mcCoffees;
+            document.getElementById('stat-pets').textContent = state.petCount;
+            document.getElementById('stat-latin').textContent = state.latinComprehension + '%';
+        }
+
+        function openJknTeaser() {
+            playSfx('latin');
+            openModal(
+                '🔮',
+                'Kroniki Weterynarii: Część II',
+                'Królowa Edyta ustąpiła, a pieski są bezpieczne... ale na końcu mrocznego korytarza właśnie zapaliło się czerwone światło. Z cienia wyłania się kolejna, jeszcze groźniejsza wiedźma tego wydziału. Nadchodzi: JKN. (Szykujcie nowe paragony z Maka.)',
+                [{ label: '😱 Czekamy na Część II!', primary: true }]
+            );
+        }
+
+        function copyVictoryReport() {
+            const report = `🎀 KRONIKI WETERYNARII: ZWYCIĘSTWO! 🐾\n` +
+                `Wojowniczka Oliwia, Ola i Kuba (wraz z Pufersem) przetrwali Sapałę i jego przydupasa w Biosyfie, zgasili halucynujące AI w Lesie Zatok (Sinus Concha) i pokonali Tajemniczą Królową Edytę w jej Grocie z Łóżkiem!\n` +
+                `🐾 Uratowane pieski: ${state.puppiesSaved}\n` +
+                `☕ Kawy z Maka za 1 zł: ${state.mcCoffees}\n` +
+                `🐶 Głaski Pufersa: ${state.petCount}\n` +
+                `🤯 Zrozumienie łaciny Edyty: ${state.latinComprehension}%\n` +
+                `🔮 Już wkrótce Część II: JKN...`;
+
+            const ta = document.createElement('textarea');
+            ta.value = report;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                playSfx('heal');
+                showToast('📋 Skopiowano podsumowanie wyprawy!');
+            } catch (e) {
+                showToast('Nie udało się skopiować, ale i tak wygraliście! 💖');
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* Piesek Pufers (jak karma Puffy!) */
+        const PUFERS_QUOTES = [
+            'Hau! Jestem Pufers. Tak, dokładnie jak karma Puffy — i nie, nie podzielę się miską.',
+            'Widziałem paragon z Maka pod ławką, bierzcie zanim ktoś sprzątnie!',
+            'Zatoki, zatoki, zatoki concha, zatoki... przepraszam, wkręciło mi się w głowę.',
+            'Bolek i Lolek z Biosyfu gadają tak nudno, że aż mi uszy opadły.',
+            'Edyta znowu coś mówi po łacinie. Udawajmy, że kiwamy głową jak Kuba.',
+            'Hau! Kawa za złotówkę z ankiety to jedyna magia, którą szanuję.',
+            'Dzięki za głaska! +100 do odwagi na resztę dnia. 💖',
+            'Słyszałem plotki, że w drugiej części ma się pojawić jakaś JKN... mam się bać?'
+        ];
+
+        function petPufers() {
+            initAudio();
+            playSfx('bark');
+            state.petCount++;
+            updateHUD();
+
+            const bubble = document.getElementById('pufers-bubble');
+            bubble.textContent = PUFERS_QUOTES[(state.petCount - 1) % PUFERS_QUOTES.length];
+            bubble.classList.remove('hidden');
+
+            clearTimeout(window._pufersTimer);
+            window._pufersTimer = setTimeout(() => bubble.classList.add('hidden'), 3600);
+            spawnConfetti(5);
+        }
+
+        function spawnConfetti(count) {
+            const items = ['🎀', '💖', '🐾', '🌸', '✨', '❤️'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-drop';
+                el.textContent = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (15 + Math.random() * 14) + 'px';
+                el.style.animationDuration = (2.4 + Math.random() * 2.2) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4800);
+            }
+        }
+
+        function createAmbientPetals() {
+            const container = document.getElementById('ambient-layer');
+            const icons = ['🌸', '🎀', '✨', '💖', '🐾'];
+            for (let i = 0; i < 16; i++) {
+                const span = document.createElement('span');
+                span.className = 'petal';
+                span.textContent = icons[i % icons.length];
+                span.style.left = (Math.random() * 96) + 'vw';
+                span.style.fontSize = (14 + Math.random() * 16) + 'px';
+                span.style.animationDuration = (13 + Math.random() * 13) + 's';
+                span.style.animationDelay = (-Math.random() * 20) + 's';
+                container.appendChild(span);
+            }
+        }
+
+        function resetGameFull() {
+            stopRapBeat();
+            stopRescueLoop();
+            state.stage = 0;
+            state.puppiesSaved = 0;
+            state.puppiesLostToFreezer = 0;
+            state.mcCoffees = 0;
+            state.inventory = ['Różowy Fartuch'];
+            state.bonusDamage = 0;
+            state.latinComprehension = 0;
+            state.rapFlow = 20;
+            state.battle.partyMaxHp = 120;
+            state.battle.partyHp = 120;
+            updateHUD();
+            showScreen('screen-title');
+        }
+
+        /* =========================================================
+           11. START APLIKACJI PO ZAŁADOWANIU OKNA
+           ========================================================= */
+        window.onload = function () {
+            document.getElementById('title-svg-oliwia').innerHTML = SVGS.oliwia;
+            document.getElementById('title-svg-ola').innerHTML = SVGS.ola;
+            document.getElementById('title-svg-kuba').innerHTML = SVGS.kuba;
+
+            createAmbientPetals();
+            updateHUD();
+
+            const rescueCanvas = document.getElementById('rescue-canvas');
+            if (rescueCanvas) {
+                rescueCanvas.addEventListener('pointerdown', handleRescuePointer);
+            }
+
+            window.addEventListener('resize', () => {
+                if (!document.getElementById('screen-rescue').classList.contains('hidden')) {
+                    resizeRescueCanvas();
+                    if (!rescueRunning) drawRescueBg();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
